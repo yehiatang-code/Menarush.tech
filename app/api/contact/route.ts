@@ -1,10 +1,16 @@
-import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+export const runtime = "nodejs"; // 必须保留
 
 export async function POST(req: Request) {
   try {
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      throw new Error("RESEND_API_KEY is missing");
+    }
+
+    const resend = new Resend(apiKey); // ✅ 放到函数里
+
     const body = await req.json();
 
     const {
@@ -18,20 +24,20 @@ export async function POST(req: Request) {
 
     // 🛑 Honeypot 防垃圾
     if (website) {
-      return NextResponse.json({ success: true });
+      return Response.json({ success: true });
     }
 
     if (!name || !email || !message) {
-      return NextResponse.json(
+      return Response.json(
         { success: false, error: "Missing required fields" },
         { status: 400 }
       );
     }
 
     // 验证邮箱格式
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return NextResponse.json(
+      return Response.json(
         { success: false, error: "Invalid email address" },
         { status: 400 }
       );
@@ -52,7 +58,7 @@ export async function POST(req: Request) {
       <p>${message.replace(/\n/g, "<br />")}</p>
     `;
 
-    const data = await resend.emails.send({
+    await resend.emails.send({
       from: "MENARUSH Contact <onboarding@resend.dev>",
       to: ["menarush2022@gmail.com"],
       reply_to: email,
@@ -60,14 +66,9 @@ export async function POST(req: Request) {
       html,
     });
 
-    console.log("EMAIL SENT:", data);
-
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error("CONTACT FORM ERROR:", error);
-    return NextResponse.json(
-      { success: false, error: "Email failed" },
-      { status: 500 }
-    );
+    return Response.json({ success: true });
+  } catch (err) {
+    console.error(err);
+    return Response.json({ success: false, error: "Email failed" }, { status: 500 });
   }
 }
