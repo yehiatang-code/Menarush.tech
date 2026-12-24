@@ -1,165 +1,136 @@
-"use client";
+'use client'
 
-import { useState } from "react";
+import { useState } from 'react'
+import Icon from '@/components/Icon'
+
+const subjects = [
+  'AI Services',
+  'Software & SaaS Development',
+  'Digital Platform Engineering',
+  'Data, Analytics & Intelligence',
+  'Local Operations & BPO',
+  'Technology Consulting',
+  'Compliance & Trust',
+  'General Inquiry',
+]
 
 export default function ContactPage() {
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false)
+  const [success, setSuccess] = useState(false)
+  const [error, setError] = useState('')
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
+    e.preventDefault()
+    setLoading(true)
+    setError('')
 
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-
-    const payload = Object.fromEntries(formData.entries());
+    const form = e.currentTarget
+    const formData = new FormData(form)
+    const payload = Object.fromEntries(formData.entries())
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
-      });
-
-      const data = await res.json();
-
-      if (!data.success) {
-        throw new Error(data.error || "Submission failed");
-      }
-
-      setSuccess(true);
-      form.reset();
-    } catch (err: any) {
-      setError("Something went wrong. Please try again later.");
+      })
+      const data = await res.json()
+      if (!data.success) throw new Error(data.error || 'Submission failed')
+      setSuccess(true)
+      form.reset()
+    } catch (err) {
+      setError('Something went wrong. Please try again, or email support@menarushtechnology.com.')
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
   }
 
+  const inputCls =
+    'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none transition-colors focus:border-[#22D3EE]/60 focus:bg-white/[0.05]'
+  const labelCls = 'mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]'
+
   return (
     <div>
-      {/* Header */}
-      <section className="px-6 py-24 md:py-32 lg:py-40 bg-[var(--bg-primary)]">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)] mb-8 md:mb-10">
-            Contact Us
-          </h1>
-          <p className="text-base md:text-lg lg:text-xl text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-            Ready to build reliable digital infrastructure for your global platform? Let's discuss how we can help you design, build, and operate scalable digital systems with compliant local execution.
+      <section className="relative overflow-hidden border-b border-white/[0.06]">
+        <div className="bg-grid absolute inset-0 opacity-30" />
+        <div className="glow-orb -top-40 right-[-10%] h-[420px] w-[420px] bg-[#5B8CFF]/20" />
+        <div className="container-x relative py-20 md:py-24">
+          <p className="eyebrow">Contact</p>
+          <h1 className="h1 mt-4 max-w-3xl">Let&apos;s talk.</h1>
+          <p className="lead mt-6 max-w-2xl">
+            Building a platform, or want a workflow automated? Tell us what you need — we reply
+            within 2–3 business days.
           </p>
         </div>
       </section>
 
-      {/* Contact Form */}
-      <section className="px-6 py-24 bg-[var(--bg-secondary)]">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Form */}
-            <div>
-              <h2 className="text-3xl md:text-4xl font-medium mb-8 text-[var(--text-primary)] tracking-tight">Contact us via this form :</h2>
-
+      <section className="container-x section-y">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          {/* Form */}
+          <div className="lg:col-span-7">
+            <div className="glass rounded-3xl p-7 md:p-10">
               {success && (
-                <div className="mb-6 p-6 bg-green-500/10 border border-green-500/30 rounded-xl">
-                  <p className="text-base text-green-400 text-center leading-relaxed">
-                    Thank you for your message. We'll get back to you shortly.
-                  </p>
+                <div className="mb-6 rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-sm text-emerald-300">
+                  Thank you for your message. We&apos;ll get back to you shortly.
                 </div>
               )}
-
               {error && (
-                <div className="mb-6 p-6 bg-red-500/10 border border-red-500/30 rounded-xl">
-                  <p className="text-base text-red-400 leading-relaxed">{error}</p>
+                <div className="mb-6 rounded-xl border border-red-400/30 bg-red-400/10 p-4 text-sm text-red-300">
+                  {error}
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Honeypot field */}
-                <input type="text" name="website" className="hidden" aria-hidden="true" tabIndex={-1} autoComplete="off" />
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <input
+                  type="text"
+                  name="website"
+                  className="hidden"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
 
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-                    Full Name *
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    required
-                    placeholder="Your full name"
-                    className="w-full px-4 py-3 bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors rounded-lg"
-                  />
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="name" className={labelCls}>
+                      Full name *
+                    </label>
+                    <input id="name" name="name" type="text" required placeholder="Your name" className={inputCls} />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className={labelCls}>
+                      Email *
+                    </label>
+                    <input id="email" name="email" type="email" required placeholder="you@company.com" className={inputCls} />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="company" className={labelCls}>
+                      Company
+                    </label>
+                    <input id="company" name="company" type="text" placeholder="Company name (optional)" className={inputCls} />
+                  </div>
+                  <div>
+                    <label htmlFor="subject" className={labelCls}>
+                      What is it about? *
+                    </label>
+                    <select id="subject" name="subject" required defaultValue="" className={inputCls}>
+                      <option value="" disabled>
+                        Select a subject
+                      </option>
+                      {subjects.map((s) => (
+                        <option key={s} value={s} className="bg-[#0B1120]">
+                          {s}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-                    Email Address *
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="your.email@example.com"
-                    className="w-full px-4 py-3 bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors rounded-lg"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="company" className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-                    Company (optional)
-                  </label>
-                  <input
-                    id="company"
-                    name="company"
-                    type="text"
-                    placeholder="Your company name"
-                    className="w-full px-4 py-3 bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors rounded-lg"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="subject" className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-                    Subject *
-                  </label>
-                  <select
-                    id="subject"
-                    name="subject"
-                    required
-                    className="w-full px-4 py-3 bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)] transition-colors rounded-lg"
-                    defaultValue=""
-                  >
-                    <option value="" disabled className="bg-[var(--bg-surface)] text-[var(--text-muted)]">
-                      Select a subject
-                    </option>
-                    <option value="Software & SaaS Development" className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
-                      Software & SaaS Development
-                    </option>
-                    <option value="Digital Platform Engineering" className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
-                      Digital Platform Engineering
-                    </option>
-                    <option value="Data & Intelligence Solutions" className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
-                      Data & Intelligence Solutions
-                    </option>
-                    <option value="Local Operations & BPO" className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
-                      Local Operations & BPO
-                    </option>
-                    <option value="Technology Consulting" className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
-                      Technology Consulting
-                    </option>
-                    <option value="Compliance & Trust" className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
-                      Compliance & Trust
-                    </option>
-                    <option value="General Inquiry" className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
-                      General Inquiry
-                    </option>
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
+                  <label htmlFor="message" className={labelCls}>
                     Message *
                   </label>
                   <textarea
@@ -167,79 +138,83 @@ export default function ContactPage() {
                     name="message"
                     required
                     rows={6}
-                    placeholder="Your message"
-                    className="w-full px-4 py-3 bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors resize-none rounded-lg"
+                    placeholder="Tell us what you need — a video, a chatbot, a platform, a workflow."
+                    className={`${inputCls} resize-none`}
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full px-8 py-3.5 rounded-full bg-[var(--accent)] text-white font-medium hover:bg-[var(--accent-hover)] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {loading ? "Sending..." : "Send Message"}
+                <button type="submit" disabled={loading} className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60">
+                  {loading ? 'Sending…' : 'Send message'}
                 </button>
+
+                <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                  By sending this message you agree to our{' '}
+                  <a href="/privacy" className="text-[#9DB8FF] hover:text-white">
+                    Privacy Policy
+                  </a>
+                  . We use your details only to respond to your inquiry.
+                </p>
               </form>
             </div>
+          </div>
 
-            {/* Contact Information */}
-            <div>
-              <h2 className="text-3xl md:text-4xl font-medium mb-8 text-[var(--text-primary)] tracking-tight">Get in Touch</h2>
-              <div className="space-y-8">
-                <div>
-                  <h3 className="text-xl font-medium mb-3 text-[var(--text-primary)]">Location</h3>
-                  <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-                    MENARUSH TECHNOLOGY is an Egypt-registered technology company based in Cairo, Egypt. We provide technology services and local operational support to both local and international businesses.
-                  </p>
-                </div>
+          {/* Info */}
+          <aside className="lg:col-span-5">
+            <div className="space-y-5">
+              <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-7">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+                  Direct
+                </p>
+                <ul className="mt-5 space-y-4 text-sm">
+                  <li>
+                    <span className="block text-xs text-[var(--text-muted)]">Email</span>
+                    <a href="mailto:support@menarushtechnology.com" className="mt-1 block text-[#9DB8FF] hover:text-white">
+                      support@menarushtechnology.com
+                    </a>
+                  </li>
+                  <li>
+                    <span className="block text-xs text-[var(--text-muted)]">WhatsApp</span>
+                    <a
+                      href="https://wa.me/201154421172"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 block text-[#9DB8FF] hover:text-white"
+                    >
+                      +20 115 442 1172
+                    </a>
+                  </li>
+                  <li>
+                    <span className="block text-xs text-[var(--text-muted)]">Address</span>
+                    <span className="mt-1 block leading-relaxed text-[var(--text-secondary)]">
+                      Unit 614, 6th Floor, 16B Wali Al Ahd Street, Hadayek El Qobba, Cairo, Egypt
+                    </span>
+                  </li>
+                </ul>
+              </div>
 
-                <div>
-                  <h3 className="text-xl font-medium mb-3 text-[var(--text-primary)]">Our Services</h3>
-                  <p className="text-base text-[var(--text-secondary)] mb-3 leading-relaxed">
-                    We help global companies design, build, and operate scalable digital systems. Our services include:
-                  </p>
-                  <ul className="space-y-2 text-base text-[var(--text-secondary)] leading-relaxed">
-                    <li className="flex items-start">
-                      <span className="text-[var(--accent)] mr-2">•</span>
-                      <span>Software & SaaS development for scalable systems</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-[var(--accent)] mr-2">•</span>
-                      <span>Digital platform engineering and operations</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-[var(--accent)] mr-2">•</span>
-                      <span>Data, analytics, and intelligence solutions</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-[var(--accent)] mr-2">•</span>
-                      <span>Local operations & BPO for global platforms</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-[var(--accent)] mr-2">•</span>
-                      <span>Technology consulting and implementation</span>
-                    </li>
-                  </ul>
-                </div>
+              <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-7">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+                  Response time
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  We aim to respond to all inquiries within 2–3 business days. For urgent matters,
+                  say so in your message — or message us on WhatsApp.
+                </p>
+              </div>
 
-                <div>
-                  <h3 className="text-xl font-medium mb-3 text-[var(--text-primary)]">Response Time</h3>
-                  <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-                    We aim to respond to all inquiries within 2-3 business days. For urgent matters, please indicate this in your message.
-                  </p>
-                </div>
-
-                <div className="p-6 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:bg-[var(--bg-surface)]/80 cursor-pointer">
-                  <h3 className="text-xl font-medium mb-3 text-[var(--text-primary)]">Data Protection & Confidentiality</h3>
-                  <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-                    All information provided through this contact form will be used solely for the purpose of responding to your inquiry. We maintain strict data protection and confidentiality practices in accordance with our compliance-first framework.
-                  </p>
-                </div>
+              <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-7">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+                  Company
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  MENARUSH TECHNOLOGY — Egyptian LLC, ITIDA-registered. D-U-N-S 849222608.
+                  Contract-based B2B delivery.
+                </p>
               </div>
             </div>
-          </div>
+          </aside>
         </div>
       </section>
     </div>
-  );
+  )
 }

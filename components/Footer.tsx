@@ -5,86 +5,115 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-[var(--bg-secondary)] py-24">
-      <div className="max-w-6xl mx-auto px-6 md:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-20 mb-20">
-          {/* Company */}
-          <div>
-            <div className="mb-8">
-              <Logo />
-            </div>
-            <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-              An Egypt-registered technology company providing software engineering, digital platforms, and operational support for global businesses.
+    <footer className="border-t border-white/[0.06] bg-[#04060c]">
+      <div className="container-x py-16 md:py-20">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <Logo />
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-[var(--text-secondary)]">
+              An Egypt-registered technology company providing software engineering, digital
+              platforms, local operations and AI services for global businesses.
+            </p>
+            <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              LLC · ITIDA-registered · D-U-N-S 849222608
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-sm font-medium mb-5 text-[var(--text-primary)] tracking-wide uppercase">
-              Quick Links
+          <div className="md:col-span-2">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+              Services
             </h4>
-            <ul className="space-y-3.5 text-sm text-[var(--text-secondary)]">
+            <ul className="mt-5 space-y-3 text-sm text-[var(--text-secondary)]">
               <li>
-                <Link href="/solutions" className="hover:text-[var(--text-primary)] transition-colors duration-200">
+                <Link href="/solutions" className="transition-colors hover:text-white">
                   Services
                 </Link>
               </li>
               <li>
-                <Link href="/industries" className="hover:text-[var(--text-primary)] transition-colors duration-200">
+                <Link href="/ai" className="transition-colors hover:text-white">
+                  AI Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/industries" className="transition-colors hover:text-white">
                   Industries
                 </Link>
               </li>
               <li>
-                <Link href="/capabilities" className="hover:text-[var(--text-primary)] transition-colors duration-200">
+                <Link href="/capabilities" className="transition-colors hover:text-white">
                   Capabilities
-                </Link>
-              </li>
-              <li>
-                <Link href="/compliance" className="hover:text-[var(--text-primary)] transition-colors duration-200">
-                  Compliance & Trust
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-[var(--text-primary)] transition-colors duration-200">
-                  Contact
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Legal & Compliance */}
-          <div>
-            <h4 className="text-sm font-medium mb-5 text-[var(--text-primary)] tracking-wide uppercase">
-              Legal & Compliance
+          <div className="md:col-span-2">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+              Company
             </h4>
-            <ul className="space-y-3.5 text-sm text-[var(--text-secondary)]">
+            <ul className="mt-5 space-y-3 text-sm text-[var(--text-secondary)]">
               <li>
-                <Link href="/compliance" className="hover:text-[var(--text-primary)] transition-colors duration-200">
-                  Compliance Statement
+                <Link href="/about" className="transition-colors hover:text-white">
+                  About
                 </Link>
               </li>
               <li>
-                <Link href="/compliance" className="hover:text-[var(--text-primary)] transition-colors duration-200">
-                  Data Protection
+                <Link href="/compliance" className="transition-colors hover:text-white">
+                  Compliance &amp; Trust
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-[var(--text-primary)] transition-colors duration-200">
-                  About Us
+                <Link href="/contact" className="transition-colors hover:text-white">
+                  Contact
                 </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="transition-colors hover:text-white">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="transition-colors hover:text-white">
+                  Terms of Service
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-4">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+              Contact
+            </h4>
+            <ul className="mt-5 space-y-3 text-sm text-[var(--text-secondary)]">
+              <li className="leading-relaxed">
+                Unit 614, 6th Floor, 16B Wali Al Ahd Street,
+                <br />
+                Hadayek El Qobba, Cairo, Egypt
+              </li>
+              <li>
+                <a href="mailto:support@menarushtechnology.com" className="transition-colors hover:text-white">
+                  support@menarushtechnology.com
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/201154421172"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-white"
+                >
+                  WhatsApp · +20 115 442 1172
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Compliance Statement */}
-        <div className="pt-10 border-t border-[var(--border-subtle)]">
-          <p className="text-xs text-[var(--text-muted)] text-center mb-3 max-w-2xl mx-auto leading-relaxed tracking-wide">
-            MENARUSH TECHNOLOGY is an Egypt-registered technology company specializing in software engineering, digital platforms, and local operational support for international businesses.
-          </p>
-          <p className="text-xs text-[var(--text-muted)] text-center leading-relaxed">
-            © {currentYear} MENARUSH TECHNOLOGY. All rights reserved. Registered and operated in Egypt.
-          </p>
+        <div className="divider my-12" />
+
+        <div className="flex flex-col items-center justify-between gap-4 text-xs text-[var(--text-muted)] md:flex-row">
+          <p>© {currentYear} MENARUSH TECHNOLOGY. All rights reserved.</p>
+          <p>Registered and operated in Egypt.</p>
         </div>
       </div>
     </footer>

@@ -8,51 +8,38 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: '#FF6B35',
-          dark: '#E55A2B',
-          light: '#FF8C5A',
+        ink: {
+          950: '#04060C',
+          900: '#070B16',
+          800: '#0B1120',
+          700: '#111A2E',
         },
-        egypt: {
-          gold: '#D4AF37',
-          sand: '#F4E4BC',
-          desert: '#C19A6B',
-          nile: '#008B8B',
+        accent: {
+          DEFAULT: '#5B8CFF',
+          light: '#7DA4FF',
+          cyan: '#22D3EE',
+          violet: '#A78BFA',
+          amber: '#F5B56B',
         },
       },
       fontFamily: {
-        sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'sans-serif'],
-      },
-      boxShadow: {
-        'apple': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
-        'apple-lg': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
-        'apple-xl': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
-        'glow': '0 0 20px rgba(255, 107, 53, 0.3)',
-        'glow-lg': '0 0 40px rgba(255, 107, 53, 0.4)',
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-mesh': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        'egypt-gradient': 'linear-gradient(135deg, #FF6B35 0%, #D4AF37 50%, #008B8B 100%)',
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       animation: {
-        'fade-in': 'fadeIn 0.6s ease-in-out',
-        'slide-up': 'slideUp 0.6s ease-out',
-        'float': 'float 6s ease-in-out infinite',
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'float': 'float 9s ease-in-out infinite',
+        'float-slow': 'float 14s ease-in-out infinite',
+        'pulse-slow': 'pulseSlow 7s ease-in-out infinite',
       },
       keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { transform: 'translateY(20px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
+          '50%': { transform: 'translateY(-14px)' },
+        },
+        pulseSlow: {
+          '0%, 100%': { opacity: '0.55' },
+          '50%': { opacity: '1' },
         },
       },
     },

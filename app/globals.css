@@ -3,105 +3,125 @@
 @tailwind utilities;
 
 :root {
-  /* Backgrounds */
-  --bg-primary: #0B0E14;
-  --bg-secondary: #111827;
-  --bg-surface: #161B26;
-
-  /* Text */
-  --text-primary: #F5F7FA;
-  --text-secondary: #9CA3AF;
-  --text-muted: #6B7280;
-
-  /* Accent (Apple-style orange) */
-  --accent: #FF7A45;
-  --accent-hover: #FF9466;
-
-  /* Border */
-  --border-subtle: #2A2F3A;
+  --bg-primary: #04060c;
+  --bg-secondary: #070b16;
+  --bg-surface: #0b1120;
+  --text-primary: #eef4ff;
+  --text-secondary: #9aa8c2;
+  --text-muted: #5e6c88;
+  --accent: #5b8cff;
+  --accent-hover: #7da4ff;
+  --accent-2: #22d3ee;
+  --accent-3: #a78bfa;
+  --accent-amber: #f5b56b;
+  --border-subtle: rgba(148, 163, 184, 0.14);
 }
 
 @layer base {
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-  }
-  
   html {
     scroll-behavior: smooth;
     background-color: var(--bg-primary);
   }
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: rgba(91, 140, 255, 0.35);
+    color: #fff;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #04060c;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1b2540;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a3a63;
+  }
 }
 
 @layer components {
-  .container-custom {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  .container-x {
+    @apply mx-auto w-full max-w-[1200px] px-6 lg:px-8;
   }
-  
-  .section-padding {
-    @apply py-20 md:py-32;
+  .section-y {
+    @apply py-20 md:py-28;
   }
-  
-  .heading-1 {
-    @apply text-4xl md:text-5xl lg:text-6xl font-light text-gray-50 mb-6 tracking-tight;
-    letter-spacing: -0.02em;
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em];
+    color: var(--accent-2);
   }
-  
-  .heading-2 {
-    @apply text-3xl md:text-4xl lg:text-5xl font-light text-gray-50 mb-6 tracking-tight;
-    letter-spacing: -0.01em;
+  .h1 {
+    @apply font-display text-4xl sm:text-5xl lg:text-[64px] leading-[1.04] tracking-[-0.03em] text-[var(--text-primary)];
   }
-  
-  .heading-3 {
-    @apply text-xl md:text-2xl font-normal text-gray-100 mb-4 tracking-tight;
+  .h2 {
+    @apply font-display text-3xl md:text-4xl lg:text-[44px] leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)];
   }
-  
-  .body-text {
-    @apply text-base md:text-lg text-gray-300 leading-relaxed;
+  .h3 {
+    @apply font-display text-xl tracking-[-0.01em] text-[var(--text-primary)];
   }
-  
-  .link-primary {
-    @apply text-primary hover:text-primary-dark transition-all duration-300;
+  .lead {
+    @apply text-base md:text-lg leading-relaxed text-[var(--text-secondary)];
   }
-  
-  .card {
-    @apply bg-gray-900/50 rounded-2xl shadow-apple hover:shadow-apple-lg transition-all duration-300 border border-gray-800/50 backdrop-blur-sm;
+  .glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
-  
-  .card-hover {
-    @apply card hover:-translate-y-1 hover:border-primary/30;
+  .glass-hover {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, background 0.3s ease;
   }
-  
+  .glass-hover:hover {
+    border-color: rgba(91, 140, 255, 0.45);
+    box-shadow: 0 0 0 1px rgba(91, 140, 255, 0.12), 0 24px 70px -28px rgba(34, 211, 238, 0.35);
+    transform: translateY(-3px);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-200;
+  }
   .btn-primary {
-    @apply inline-flex items-center justify-center px-8 py-4 bg-primary text-white font-medium rounded-full hover:bg-primary-dark transition-all duration-300 shadow-glow hover:shadow-glow-lg hover:scale-105;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[#04060c] transition-all duration-200;
+    background: linear-gradient(115deg, #9db8ff 0%, #22d3ee 55%, #a78bfa 100%);
   }
-  
-  .btn-secondary {
-    @apply inline-flex items-center justify-center px-8 py-4 border-2 border-primary text-primary font-medium rounded-full hover:bg-primary hover:text-gray-950 transition-all duration-300 hover:shadow-glow;
+  .btn-primary:hover {
+    box-shadow: 0 0 44px -10px rgba(34, 211, 238, 0.7);
+    transform: translateY(-1px);
   }
-  
-  .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-egypt-gold to-primary;
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-[var(--text-primary)] transition-all duration-200;
   }
-  
-  .egypt-pattern {
-    background-image: 
-      repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 107, 53, 0.08) 10px, rgba(255, 107, 53, 0.08) 20px);
+  .btn-ghost:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.05);
   }
-  
-  .glass-effect {
-    @apply bg-gray-950/80 backdrop-blur-xl border-b border-gray-800/50;
+  .text-gradient {
+    background: linear-gradient(100deg, #9db8ff 0%, #22d3ee 45%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  
-  .dark-section {
-    @apply bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950;
+  .bg-grid {
+    background-image: linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
   }
-  
-  .dark-card {
-    @apply bg-gray-900/40 border border-gray-800/30;
+  .glow-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(100px);
+    pointer-events: none;
+  }
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.28), transparent);
   }
 }
-
