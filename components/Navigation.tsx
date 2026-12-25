@@ -69,7 +69,7 @@ export default function Navigation({ lang }: { lang: Lang }) {
                   <Link
                     href={switchHref(code)}
                     aria-current={code === lang ? 'true' : undefined}
-                    className={`rounded px-1.5 py-1 transition-colors ${
+                    className={`whitespace-nowrap rounded px-1.5 py-1 transition-colors ${
                       code === 'ar' ? 'font-arabic text-[13px] leading-none' : 'font-mono text-[11px]'
                     } ${code === lang ? 'text-white' : 'text-[var(--text-muted)] hover:text-white'}`}
                   >
@@ -81,7 +81,7 @@ export default function Navigation({ lang }: { lang: Lang }) {
 
             <Link
               href={`/${lang}/contact`}
-              className="hidden rounded-full bg-gradient-to-r from-[#9DB8FF] via-[#22D3EE] to-[#A78BFA] px-5 py-2.5 text-sm font-semibold text-[#04060c] transition-all hover:shadow-[0_0_36px_-10px_rgba(34,211,238,0.8)] sm:inline-flex"
+              className="hidden whitespace-nowrap rounded-full bg-gradient-to-r from-[#9DB8FF] via-[#22D3EE] to-[#A78BFA] px-5 py-2.5 text-sm font-semibold text-[#04060c] transition-all hover:shadow-[0_0_36px_-10px_rgba(34,211,238,0.8)] sm:inline-flex"
             >
               {t.nav.talk}
             </Link>

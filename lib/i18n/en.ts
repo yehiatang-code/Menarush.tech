@@ -44,7 +44,7 @@ const en = {
   },
   nav: {
     home: 'Home',
-    services: 'Technology Services',
+    services: 'Solutions',
     ai: 'AI Services',
     industries: 'Industries',
     capabilities: 'Capabilities',
