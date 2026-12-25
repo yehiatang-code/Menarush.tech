@@ -27,75 +27,31 @@ export default function Home({ params }: { params: { lang: string } }) {
           <div className="bg-grid absolute inset-0 opacity-25" />
         </div>
 
-        <div className="container-x relative pb-14 pt-20 md:pb-20 md:pt-24">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 backdrop-blur">
-                <span className="h-1.5 w-1.5 animate-pulse-slow rounded-full bg-[#22D3EE]" />
-                <span className="font-mono text-[11px] text-slate-300">{h.badge}</span>
-              </div>
+        <div className="glow-orb left-[8%] top-[30%] h-64 w-64 bg-[#5B8CFF]/10" />
 
-              <h1 className="h1 mt-6">
-                {h.heroA}
-                <br />
-                {h.heroB && <>{h.heroB} </>}
-                <span className="text-gradient">{h.heroC}</span>
-              </h1>
-
-              <p className="lead mt-6 max-w-xl">{h.lead}</p>
-
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Link href={`/${lang}/ai`} className="btn-primary">
-                  {h.cta2} <span aria-hidden="true" className="arrow">→</span>
-                </Link>
-                <Link href={`/${lang}/solutions`} className="btn-ghost">
-                  {h.cta1} <span aria-hidden="true" className="arrow">→</span>
-                </Link>
-              </div>
+        <div className="container-x relative pb-14 pt-20 md:pb-20 md:pt-28">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 backdrop-blur">
+              <span className="h-1.5 w-1.5 animate-pulse-slow rounded-full bg-[#22D3EE]" />
+              <span className="font-mono text-[11px] text-slate-300">{h.badge}</span>
             </div>
 
-            {/* AI delivery panel */}
-            <div className="lg:col-span-5">
-              <div className="glass relative overflow-hidden rounded-3xl p-6">
-                <div className="pointer-events-none absolute -end-16 -top-16 h-48 w-48 rounded-full bg-[#22D3EE]/20 blur-3xl" />
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] text-[#22D3EE]">{h.heroPanel.eyebrow}</span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 font-mono text-[10px] text-emerald-300">
-                    <span className="h-1.5 w-1.5 animate-pulse-slow rounded-full bg-emerald-400" />
-                    48h
-                  </span>
-                </div>
+            <h1 className="h1 mt-6">
+              {h.heroA}
+              <br />
+              {h.heroB && <>{h.heroB} </>}
+              <span className="text-gradient">{h.heroC}</span>
+            </h1>
 
-                <h3 className="mt-4 font-display text-xl text-white">{h.heroPanel.title}</h3>
+            <p className="lead mt-6 max-w-xl">{h.lead}</p>
 
-                <ul className="mt-5 space-y-3">
-                  {h.heroPanel.steps.map((s) => (
-                    <li key={s} className="flex items-center gap-3 text-sm text-[var(--text-secondary)]">
-                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#22D3EE]/15 text-[#22D3EE]">
-                        <Icon name="check" className="h-3 w-3" />
-                      </span>
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-5 flex h-8 items-end gap-1" aria-hidden="true">
-                  {[8, 14, 20, 12, 26, 18, 10, 22, 16, 28, 12, 20, 14, 9, 18, 24, 10, 16, 22, 12].map((v, i) => (
-                    <span
-                      key={i}
-                      className="w-1 animate-pulse-slow rounded-full bg-gradient-to-t from-[#22D3EE]/50 to-[#A78BFA]"
-                      style={{ height: `${v}px`, animationDelay: `${i * 0.12}s` }}
-                    />
-                  ))}
-                </div>
-
-                <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
-                  <span className="font-mono text-[11px] text-[var(--text-muted)]">{h.heroPanel.meta}</span>
-                  <Link href={`/${lang}/ai`} className="whitespace-nowrap text-sm text-[#9EC8FF] hover:text-white">
-                    {h.cta2} <span aria-hidden="true" className="arrow">→</span>
-                  </Link>
-                </div>
-              </div>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href={`/${lang}/ai`} className="btn-primary">
+                {h.cta2} <span aria-hidden="true" className="arrow">→</span>
+              </Link>
+              <Link href={`/${lang}/solutions`} className="btn-ghost">
+                {h.cta1} <span aria-hidden="true" className="arrow">→</span>
+              </Link>
             </div>
           </div>
         </div>
