@@ -97,12 +97,12 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://wa.me/201154421172"
+                  href="https://wa.me/201018499764"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-white"
                 >
-                  WhatsApp · +20 115 442 1172
+                  WhatsApp · +20 101 849 9764
                 </a>
               </li>
             </ul>

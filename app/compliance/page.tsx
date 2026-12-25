@@ -23,7 +23,7 @@ const company = [
   { k: 'D-U-N-S', v: '849222608' },
   { k: 'Address', v: 'Unit 614, 6th Floor, 16B Wali Al Ahd Street, Hadayek El Qobba, Cairo, Egypt' },
   { k: 'Email', v: 'support@menarushtechnology.com', href: 'mailto:support@menarushtechnology.com' },
-  { k: 'WhatsApp', v: '+20 115 442 1172', href: 'https://wa.me/201154421172' },
+  { k: 'WhatsApp', v: '+20 101 849 9764', href: 'https://wa.me/201018499764' },
 ]
 
 export const metadata = {

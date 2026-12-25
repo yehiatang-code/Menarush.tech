@@ -175,12 +175,12 @@ export default function ContactPage() {
                   <li>
                     <span className="block text-xs text-[var(--text-muted)]">WhatsApp</span>
                     <a
-                      href="https://wa.me/201154421172"
+                      href="https://wa.me/201018499764"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-1 block text-[#9DB8FF] hover:text-white"
                     >
-                      +20 115 442 1172
+                      +20 101 849 9764
                     </a>
                   </li>
                   <li>
