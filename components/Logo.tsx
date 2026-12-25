@@ -8,8 +8,8 @@ export default function Logo({ href = '/' }: { href?: string }) {
       className="group flex items-center gap-3"
     >
       <svg
-        width="40"
-        height="40"
+        width="52"
+        height="52"
         viewBox="0 0 100 100"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -37,8 +37,8 @@ export default function Logo({ href = '/' }: { href?: string }) {
         {/* Eyes */}
         <circle cx="38.5" cy="47.5" r="9.5" stroke="url(#mr-owl)" strokeWidth="3" />
         <circle cx="61.5" cy="47.5" r="9.5" stroke="url(#mr-owl)" strokeWidth="3" />
-        <circle cx="38.5" cy="47.5" r="4" fill="url(#mr-owl)" />
-        <circle cx="61.5" cy="47.5" r="4" fill="url(#mr-owl)" />
+        <circle cx="38.5" cy="47.5" r="4.4" fill="#A5F3FC" />
+        <circle cx="61.5" cy="47.5" r="4.4" fill="#A5F3FC" />
         {/* Brows */}
         <path
           d="M28.5 39.5 Q38.5 35 48.5 39.5"
@@ -60,10 +60,10 @@ export default function Logo({ href = '/' }: { href?: string }) {
       </svg>
 
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[17px] font-semibold tracking-[0.16em] text-white">
+        <span className="font-display text-[19px] font-semibold tracking-[0.14em] text-white">
           MENARUSH
         </span>
-        <span className="mt-1 font-mono text-[9px] tracking-[0.32em] text-[var(--text-muted)]">
+        <span className="mt-1 font-mono text-[9px] tracking-[0.3em] text-[var(--text-muted)]">
           TECHNOLOGY
         </span>
       </span>
