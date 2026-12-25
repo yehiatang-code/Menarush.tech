@@ -12,6 +12,7 @@ export default function Navigation({ lang }: { lang: Lang }) {
   const t = dict[lang]
 
   const items = [
+    { path: '/', label: t.nav.home, primary: false },
     { path: '/ai', label: t.nav.ai, primary: true },
     { path: '/solutions', label: t.nav.services, primary: false },
     { path: '/industries', label: t.nav.industries, primary: false },
@@ -21,8 +22,8 @@ export default function Navigation({ lang }: { lang: Lang }) {
   ]
 
   const rest = (pathname || '').replace(/^\/(en|zh|ar)(?=\/|$)/, '') || ''
-  const href = (p: string) => `/${lang}${p}`
-  const isActive = (p: string) => rest === p || rest.startsWith(p + '/')
+  const href = (p: string) => (p === '/' ? `/${lang}` : `/${lang}${p}`)
+  const isActive = (p: string) => (p === '/' ? rest === '' : rest === p || rest.startsWith(p + '/'))
   const switchHref = (code: Lang) => `/${code}${rest || ''}`
 
   return (
