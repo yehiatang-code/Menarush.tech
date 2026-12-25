@@ -2,7 +2,7 @@ const zh = {
   meta: {
     title: 'MENARUSH TECHNOLOGY — 面向全球平台的数字基础设施',
     description:
-      'MENARUSH TECHNOLOGY 是一家在埃及注册、ITIDA 注册的技术公司：软件与 SaaS 工程、平台运营、数据、BPO 与 AI 服务 — 在开罗完成合规的本地执行。',
+      'MENARUSH TECHNOLOGY 是一家在埃及注册、ITIDA 注册的技术公司：软件与 SaaS 工程、平台运营、数据、BPO 与 AI 服务 — 在开罗完成合规的本地执行，覆盖整个 MENA（中东北非）区域。',
     pages: {
       ai: {
         title: 'AI 服务',
@@ -71,7 +71,7 @@ const zh = {
     heroA: '面向全球平台的',
     heroB: '',
     heroC: '数字基础设施',
-    lead: '我们设计、构建并运营可扩展的数字系统——在开罗完成合规的本地执行。',
+    lead: '我们设计、构建并运营可扩展的数字系统——在开罗完成合规的本地执行，覆盖整个 MENA（中东北非）区域。',
     cta1: '技术服务',
     cta2: 'AI 服务',
     heroPanel: {

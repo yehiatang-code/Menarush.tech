@@ -2,7 +2,7 @@ const en = {
   meta: {
     title: 'MENARUSH TECHNOLOGY — Digital infrastructure for global platforms',
     description:
-      'MENARUSH TECHNOLOGY is an Egypt-registered, ITIDA-registered technology company: software & SaaS engineering, platform operations, data, BPO and AI services — compliant local execution from Cairo.',
+      'MENARUSH TECHNOLOGY is an Egypt-registered, ITIDA-registered technology company: software & SaaS engineering, platform operations, data, BPO and AI services — compliant local execution from Cairo, covering the MENA region.',
     pages: {
       ai: {
         title: 'AI Services',
@@ -80,7 +80,7 @@ const en = {
     heroA: 'Digital infrastructure',
     heroB: 'for',
     heroC: 'global platforms',
-    lead: 'We design, build and operate scalable digital systems — with compliant local execution from Cairo.',
+    lead: 'We design, build and operate scalable digital systems — with compliant local execution from Cairo, covering the MENA region.',
     cta1: 'Technology services',
     cta2: 'AI services',
     heroPanel: {
