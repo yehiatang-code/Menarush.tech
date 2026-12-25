@@ -12,12 +12,12 @@ export default function Navigation({ lang }: { lang: Lang }) {
   const t = dict[lang]
 
   const items = [
-    { path: '/solutions', label: t.nav.services },
-    { path: '/ai', label: t.nav.ai },
-    { path: '/industries', label: t.nav.industries },
-    { path: '/capabilities', label: t.nav.capabilities },
-    { path: '/compliance', label: t.nav.compliance },
-    { path: '/about', label: t.nav.about },
+    { path: '/ai', label: t.nav.ai, primary: true },
+    { path: '/solutions', label: t.nav.services, primary: false },
+    { path: '/industries', label: t.nav.industries, primary: false },
+    { path: '/capabilities', label: t.nav.capabilities, primary: false },
+    { path: '/compliance', label: t.nav.compliance, primary: false },
+    { path: '/about', label: t.nav.about, primary: false },
   ]
 
   const rest = (pathname || '').replace(/^\/(en|zh|ar)(?=\/|$)/, '') || ''
@@ -39,10 +39,19 @@ export default function Navigation({ lang }: { lang: Lang }) {
                   key={item.path}
                   href={href(item.path)}
                   className={`relative whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors ${
-                    active ? 'text-white' : 'text-[var(--text-secondary)] hover:text-white'
+                    active
+                      ? 'text-white'
+                      : item.primary
+                        ? 'text-[#9EC8FF] hover:text-white'
+                        : 'text-[var(--text-secondary)] hover:text-white'
                   }`}
                 >
-                  {item.label}
+                  <span className="inline-flex items-center gap-1.5">
+                    {item.primary && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#22D3EE] shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
+                    )}
+                    {item.label}
+                  </span>
                   {active && (
                     <span className="absolute inset-x-3 -bottom-[3px] h-[2px] rounded-full bg-gradient-to-r from-[#22D3EE] to-[#A78BFA]" />
                   )}
@@ -59,9 +68,9 @@ export default function Navigation({ lang }: { lang: Lang }) {
                   <Link
                     href={switchHref(code)}
                     aria-current={code === lang ? 'true' : undefined}
-                    className={`rounded px-1.5 py-1 font-mono text-[11px] transition-colors ${
-                      code === lang ? 'text-white' : 'text-[var(--text-muted)] hover:text-white'
-                    }`}
+                    className={`rounded px-1.5 py-1 transition-colors ${
+                      code === 'ar' ? 'font-arabic text-[13px] leading-none' : 'font-mono text-[11px]'
+                    } ${code === lang ? 'text-white' : 'text-[var(--text-muted)] hover:text-white'}`}
                   >
                     {langLabel[code]}
                   </Link>
@@ -102,10 +111,15 @@ export default function Navigation({ lang }: { lang: Lang }) {
                 className={`block rounded-lg px-4 py-3 text-base ${
                   isActive(item.path)
                     ? 'bg-white/[0.05] text-white'
-                    : 'text-[var(--text-secondary)] hover:bg-white/[0.04] hover:text-white'
+                    : item.primary
+                      ? 'text-[#9EC8FF] hover:bg-white/[0.04] hover:text-white'
+                      : 'text-[var(--text-secondary)] hover:bg-white/[0.04] hover:text-white'
                 }`}
               >
-                {item.label}
+                <span className="inline-flex items-center gap-2">
+                  {item.primary && <span className="h-1.5 w-1.5 rounded-full bg-[#22D3EE]" />}
+                  {item.label}
+                </span>
               </Link>
             ))}
 
@@ -115,7 +129,9 @@ export default function Navigation({ lang }: { lang: Lang }) {
                   key={code}
                   href={switchHref(code)}
                   onClick={() => setIsOpen(false)}
-                  className={`rounded-md border px-3 py-1.5 font-mono text-xs ${
+                  className={`rounded-md border px-3 py-1.5 text-xs ${
+                    code === 'ar' ? 'font-arabic' : 'font-mono'
+                  } ${
                     code === lang
                       ? 'border-white/25 text-white'
                       : 'border-white/10 text-[var(--text-muted)]'

@@ -9,7 +9,7 @@ const zh = {
         description: 'MENARUSH TECHNOLOGY 的产品化 AI 服务：阿拉伯语视频本地化、阿语 AI 客服，以及 AI 自动化与内容流水线。',
       },
       solutions: {
-        title: '服务',
+        title: '技术服务',
         description: '软件与 SaaS 开发、数字平台工程、数据与智能、本地运营与 BPO、AI 服务 — MENARUSH TECHNOLOGY，开罗。',
       },
       industries: {
@@ -34,7 +34,7 @@ const zh = {
     },
   },
   nav: {
-    services: '服务',
+    services: '技术服务',
     ai: 'AI 服务',
     industries: '行业',
     capabilities: '能力',
@@ -49,7 +49,7 @@ const zh = {
     colServices: '服务',
     colCompany: '公司',
     colContact: '联系',
-    linkServices: '服务',
+    linkServices: '技术服务',
     linkAi: 'AI 服务',
     linkIndustries: '行业',
     linkCapabilities: '能力',
@@ -71,7 +71,7 @@ const zh = {
     heroB: '',
     heroC: '数字基础设施',
     lead: '我们设计、构建并运营可扩展的数字系统——在开罗完成合规的本地执行。',
-    cta1: '探索服务',
+    cta1: '技术服务',
     cta2: 'AI 服务',
     facts: [
       { k: '总部', v: '开罗，埃及', s: '注册有限责任公司' },
@@ -211,7 +211,7 @@ const zh = {
   },
   solutions: {
     hero: {
-      eyebrow: '服务',
+      eyebrow: '技术服务',
       title: '专业的技术服务，构建可扩展的数字系统。',
       lead: '从架构到长期运营——工程、数据、BPO 与 AI，一份合同交付。',
     },

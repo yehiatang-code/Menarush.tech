@@ -10,7 +10,7 @@ const en = {
           'Productised AI services from MENARUSH TECHNOLOGY: Arabic video localization, Arabic AI customer support, and AI automation & content pipelines.',
       },
       solutions: {
-        title: 'Services',
+        title: 'Technology Services',
         description:
           'Software & SaaS development, digital platform engineering, data & intelligence, local operations & BPO, and AI services from MENARUSH TECHNOLOGY in Cairo.',
       },
@@ -43,7 +43,7 @@ const en = {
     },
   },
   nav: {
-    services: 'Services',
+    services: 'Technology Services',
     ai: 'AI Services',
     industries: 'Industries',
     capabilities: 'Capabilities',
@@ -58,7 +58,7 @@ const en = {
     colServices: 'Services',
     colCompany: 'Company',
     colContact: 'Contact',
-    linkServices: 'Services',
+    linkServices: 'Technology Services',
     linkAi: 'AI Services',
     linkIndustries: 'Industries',
     linkCapabilities: 'Capabilities',
@@ -80,7 +80,7 @@ const en = {
     heroB: 'for',
     heroC: 'global platforms',
     lead: 'We design, build and operate scalable digital systems — with compliant local execution from Cairo.',
-    cta1: 'Explore services',
+    cta1: 'Technology services',
     cta2: 'AI services',
     facts: [
       { k: 'HQ', v: 'Cairo, Egypt', s: 'Registered LLC' },
@@ -277,7 +277,7 @@ const en = {
   },
   solutions: {
     hero: {
-      eyebrow: 'Services',
+      eyebrow: 'Technology Services',
       title: 'Professional technology services for scalable digital systems.',
       lead: 'From architecture to long-term operation — engineering, data, BPO and AI, delivered under one contract.',
     },

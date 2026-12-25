@@ -72,7 +72,7 @@ export default function LangLayout({
       className={`${inter.variable} ${display.variable} ${mono.variable} ${cairo.variable}`}
     >
       <body
-        className={`min-h-screen bg-[#04060c] text-[var(--text-primary)] antialiased ${
+        className={`min-h-screen bg-[#04060c] text-[var(--text-primary)] ${
           lang === 'ar' ? 'font-arabic' : 'font-sans'
         }`}
       >

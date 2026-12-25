@@ -26,8 +26,6 @@
     background-color: var(--bg-primary);
     color: var(--text-primary);
     font-family: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
   ::selection {
     background: rgba(91, 140, 255, 0.35);
@@ -61,15 +59,18 @@
   }
   .h1 {
     @apply font-display text-4xl sm:text-5xl lg:text-[64px] leading-[1.04] tracking-[-0.03em] text-[var(--text-primary)];
+    text-wrap: balance;
   }
   .h2 {
     @apply font-display text-3xl md:text-4xl lg:text-[44px] leading-[1.08] tracking-[-0.02em] text-[var(--text-primary)];
+    text-wrap: balance;
   }
   .h3 {
-    @apply font-display text-xl tracking-[-0.01em] text-[var(--text-primary)];
+    @apply font-display text-xl leading-snug tracking-[-0.01em] text-[var(--text-primary)];
   }
   .lead {
     @apply text-base md:text-lg leading-relaxed text-[var(--text-secondary)];
+    text-wrap: pretty;
   }
   .glass {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
@@ -144,5 +145,36 @@ html[dir='rtl'] .arrow {
   transform: rotate(180deg);
 }
 html[dir='rtl'] .h1 {
-  line-height: 1.2;
+  line-height: 1.25;
+}
+html[dir='rtl'] .h2 {
+  line-height: 1.35;
+}
+html[dir='rtl'] .h3 {
+  line-height: 1.55;
+}
+
+/* Chinese: more breathing room + crisper small text */
+html[lang='zh'] .h1 {
+  line-height: 1.18;
+}
+html[lang='zh'] .h2 {
+  line-height: 1.25;
+}
+html[lang='zh'] .h3 {
+  line-height: 1.5;
+}
+html[lang='zh'] .font-mono {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  letter-spacing: 0.06em;
+}
+html[lang='zh'] .eyebrow {
+  letter-spacing: 0.12em;
+  font-size: 12px;
+}
+html[lang='zh'] .text-\[10px\] {
+  font-size: 11px !important;
+}
+html[lang='zh'] .text-\[11px\] {
+  font-size: 12px !important;
 }

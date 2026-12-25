@@ -44,11 +44,11 @@ export default function Home({ params }: { params: { lang: string } }) {
             <p className="lead mt-6 max-w-xl">{h.lead}</p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href={`/${lang}/solutions`} className="btn-primary">
-                {h.cta1} <span aria-hidden="true" className="arrow">→</span>
-              </Link>
-              <Link href={`/${lang}/ai`} className="btn-ghost">
+              <Link href={`/${lang}/ai`} className="btn-primary">
                 {h.cta2} <span aria-hidden="true" className="arrow">→</span>
+              </Link>
+              <Link href={`/${lang}/solutions`} className="btn-ghost">
+                {h.cta1} <span aria-hidden="true" className="arrow">→</span>
               </Link>
             </div>
           </div>
