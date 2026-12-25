@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import '../globals.css'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { LANGS, dict, isLang } from '@/lib/i18n'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
@@ -79,6 +81,8 @@ export default function LangLayout({
         <Navigation lang={lang} />
         <main>{children}</main>
         <Footer lang={lang} />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
