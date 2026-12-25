@@ -8,9 +8,9 @@ export default function Logo({ href = '/' }: { href?: string }) {
       className="group flex items-center gap-3"
     >
       <svg
-        width="52"
-        height="52"
-        viewBox="0 0 100 100"
+        width="46"
+        height="46"
+        viewBox="23.5 33.5 53 56.5"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="shrink-0 transition-transform duration-300 group-hover:scale-105"
@@ -60,10 +60,10 @@ export default function Logo({ href = '/' }: { href?: string }) {
       </svg>
 
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[19px] font-semibold tracking-[0.14em] text-white">
+        <span className="font-display text-[20px] font-semibold tracking-[0.14em] text-white">
           MENARUSH
         </span>
-        <span className="mt-1 font-mono text-[9px] tracking-[0.3em] text-[var(--text-muted)]">
+        <span className="mt-1 font-mono text-[10px] tracking-[0.3em] text-[var(--text-muted)]">
           TECHNOLOGY
         </span>
       </span>
