@@ -107,6 +107,16 @@ export default function Footer({ lang }: { lang: Lang }) {
                   {f.whatsapp}
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/company/menarush-technology/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-white"
+                >
+                  {f.linkedin}
+                </a>
+              </li>
             </ul>
           </div>
         </div>

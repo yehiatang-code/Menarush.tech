@@ -78,6 +78,29 @@ export default function LangLayout({
           lang === 'ar' ? 'font-arabic' : 'font-sans'
         }`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'MENARUSH TECHNOLOGY',
+              url: 'https://www.menarushtechnology.com',
+              logo: 'https://www.menarushtechnology.com/icon.svg',
+              email: 'support@menarushtechnology.com',
+              telephone: '+20 101 849 9764',
+              taxID: '756903386',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: '16B Wali Al Ahd Street, Unit 614, 6th Floor',
+                addressLocality: 'Cairo',
+                addressRegion: 'Cairo Governorate',
+                addressCountry: 'EG',
+              },
+              sameAs: ['https://www.linkedin.com/company/menarush-technology/'],
+            }),
+          }}
+        />
         <Navigation lang={lang} />
         <main>{children}</main>
         <Footer lang={lang} />
