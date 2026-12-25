@@ -1,12 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 100 100" fill="none">
   <defs>
-    <linearGradient id="g" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+    <linearGradient id="g" x1="22" y1="22" x2="78" y2="90" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#22D3EE"/>
       <stop offset="0.55" stop-color="#5B8CFF"/>
       <stop offset="1" stop-color="#A78BFA"/>
     </linearGradient>
   </defs>
-  <rect width="36" height="36" rx="8" fill="#04060c"/>
-  <path d="M18 5l11 6.3v12.8L18 30.5 7 24.1V11.3L18 5z" stroke="url(#g)" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M13.4 22.6V15l4.6 3.4 4.6-3.4v7.6" stroke="url(#g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="100" height="100" rx="22" fill="#04060c"/>
+  <g transform="translate(8 8) scale(0.84)">
+    <ellipse cx="50" cy="58" rx="23" ry="20.5" stroke="url(#g)" stroke-width="3"/>
+    <circle cx="38.5" cy="47.5" r="9.5" stroke="url(#g)" stroke-width="3"/>
+    <circle cx="61.5" cy="47.5" r="9.5" stroke="url(#g)" stroke-width="3"/>
+    <circle cx="38.5" cy="47.5" r="4" fill="url(#g)"/>
+    <circle cx="61.5" cy="47.5" r="4" fill="url(#g)"/>
+    <path d="M28.5 39.5 Q38.5 35 48.5 39.5" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M51.5 39.5 Q61.5 35 71.5 39.5" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M46.6 55.5 L50 62.5 L53.4 55.5 Z" fill="url(#g)"/>
+    <path d="M38 82 L33 88 L38 88 Z" fill="url(#g)"/>
+    <path d="M62 82 L57 88 L62 88 Z" fill="url(#g)"/>
+  </g>
 </svg>
