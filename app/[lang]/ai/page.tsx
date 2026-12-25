@@ -17,7 +17,7 @@ export default function AiServicesPage({ params }: { params: { lang: string } })
 
   return (
     <div>
-      <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead} />
+      <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead} image="/images/ai.webp" />
 
       <section className="container-x section-y">
         <div className="grid grid-cols-1 gap-6">

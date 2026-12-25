@@ -16,7 +16,7 @@ export default function CapabilitiesPage({ params }: { params: { lang: string } 
 
   return (
     <div>
-      <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead} />
+      <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead} image="/images/caps.webp" />
 
       <section className="container-x section-y">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

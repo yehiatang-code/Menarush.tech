@@ -15,7 +15,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
 
   return (
     <div>
-      <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead} />
+      <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead} image="/images/hero.webp" />
 
       <section className="container-x section-y">
         <p className="eyebrow">{p.beliefsEyebrow}</p>

@@ -13,7 +13,7 @@ export default function PrivacyPage({ params }: { params: { lang: string } }) {
 
   return (
     <div>
-      <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead} />
+      <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead} image="/images/trust.webp" />
 
       <section className="container-x section-y">
         <div className="max-w-3xl space-y-10 text-sm leading-relaxed text-[var(--text-secondary)]">
