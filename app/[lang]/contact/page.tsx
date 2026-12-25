@@ -1,20 +1,14 @@
 'use client'
 
 import { useState } from 'react'
-import Icon from '@/components/Icon'
+import Link from 'next/link'
+import { dict, isLang, Lang } from '@/lib/i18n'
 
-const subjects = [
-  'AI Services',
-  'Software & SaaS Development',
-  'Digital Platform Engineering',
-  'Data, Analytics & Intelligence',
-  'Local Operations & BPO',
-  'Technology Consulting',
-  'Compliance & Trust',
-  'General Inquiry',
-]
+export default function ContactPage({ params }: { params: { lang: string } }) {
+  const lang = (isLang(params.lang) ? params.lang : 'en') as Lang
+  const t = dict[lang].contact
+  const f = t.form
 
-export default function ContactPage() {
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState('')
@@ -39,7 +33,7 @@ export default function ContactPage() {
       setSuccess(true)
       form.reset()
     } catch (err) {
-      setError('Something went wrong. Please try again, or email support@menarushtechnology.com.')
+      setError(f.error)
     } finally {
       setLoading(false)
     }
@@ -53,14 +47,11 @@ export default function ContactPage() {
     <div>
       <section className="relative overflow-hidden border-b border-white/[0.06]">
         <div className="bg-grid absolute inset-0 opacity-30" />
-        <div className="glow-orb -top-40 right-[-10%] h-[420px] w-[420px] bg-[#5B8CFF]/20" />
+        <div className="glow-orb -top-40 end-[-10%] h-[420px] w-[420px] bg-[#5B8CFF]/20" />
         <div className="container-x relative py-20 md:py-24">
-          <p className="eyebrow">Contact</p>
-          <h1 className="h1 mt-4 max-w-3xl">Let&apos;s talk.</h1>
-          <p className="lead mt-6 max-w-2xl">
-            Building a platform, or want a workflow automated? Tell us what you need — we reply
-            within 2–3 business days.
-          </p>
+          <p className="eyebrow">{t.eyebrow}</p>
+          <h1 className="h1 mt-4 max-w-3xl">{t.title}</h1>
+          <p className="lead mt-6 max-w-2xl">{t.lead}</p>
         </div>
       </section>
 
@@ -71,7 +62,7 @@ export default function ContactPage() {
             <div className="glass rounded-3xl p-7 md:p-10">
               {success && (
                 <div className="mb-6 rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-sm text-emerald-300">
-                  Thank you for your message. We&apos;ll get back to you shortly.
+                  {f.success}
                 </div>
               )}
               {error && (
@@ -93,36 +84,36 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="name" className={labelCls}>
-                      Full name *
+                      {f.name}
                     </label>
-                    <input id="name" name="name" type="text" required placeholder="Your name" className={inputCls} />
+                    <input id="name" name="name" type="text" required placeholder={f.namePh} className={inputCls} />
                   </div>
                   <div>
                     <label htmlFor="email" className={labelCls}>
-                      Email *
+                      {f.email}
                     </label>
-                    <input id="email" name="email" type="email" required placeholder="you@company.com" className={inputCls} />
+                    <input id="email" name="email" type="email" required placeholder={f.emailPh} className={inputCls} />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="company" className={labelCls}>
-                      Company
+                      {f.company}
                     </label>
-                    <input id="company" name="company" type="text" placeholder="Company name (optional)" className={inputCls} />
+                    <input id="company" name="company" type="text" placeholder={f.companyPh} className={inputCls} />
                   </div>
                   <div>
                     <label htmlFor="subject" className={labelCls}>
-                      What is it about? *
+                      {f.subject}
                     </label>
                     <select id="subject" name="subject" required defaultValue="" className={inputCls}>
                       <option value="" disabled>
-                        Select a subject
+                        {f.subjectPh}
                       </option>
-                      {subjects.map((s) => (
-                        <option key={s} value={s} className="bg-[#0B1120]">
-                          {s}
+                      {t.subjects.map((s) => (
+                        <option key={s.value} value={s.value} className="bg-[#0B1120]">
+                          {s.label}
                         </option>
                       ))}
                     </select>
@@ -131,28 +122,32 @@ export default function ContactPage() {
 
                 <div>
                   <label htmlFor="message" className={labelCls}>
-                    Message *
+                    {f.message}
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     required
                     rows={6}
-                    placeholder="Tell us what you need — a video, a chatbot, a platform, a workflow."
+                    placeholder={f.messagePh}
                     className={`${inputCls} resize-none`}
                   />
                 </div>
 
-                <button type="submit" disabled={loading} className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60">
-                  {loading ? 'Sending…' : 'Send message'}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {loading ? f.sending : f.send}
                 </button>
 
                 <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-                  By sending this message you agree to our{' '}
-                  <a href="/privacy" className="text-[#9DB8FF] hover:text-white">
-                    Privacy Policy
-                  </a>
-                  . We use your details only to respond to your inquiry.
+                  {f.privacyPre}{' '}
+                  <Link href={`/${lang}/privacy`} className="text-[#9DB8FF] hover:text-white">
+                    {f.privacyLink}
+                  </Link>
+                  {f.privacyPost}
                 </p>
               </form>
             </div>
@@ -163,17 +158,17 @@ export default function ContactPage() {
             <div className="space-y-5">
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-7">
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-                  Direct
+                  {t.info.direct}
                 </p>
                 <ul className="mt-5 space-y-4 text-sm">
                   <li>
-                    <span className="block text-xs text-[var(--text-muted)]">Email</span>
+                    <span className="block text-xs text-[var(--text-muted)]">{t.info.email}</span>
                     <a href="mailto:support@menarushtechnology.com" className="mt-1 block text-[#9DB8FF] hover:text-white">
                       support@menarushtechnology.com
                     </a>
                   </li>
                   <li>
-                    <span className="block text-xs text-[var(--text-muted)]">WhatsApp</span>
+                    <span className="block text-xs text-[var(--text-muted)]">{t.info.whatsapp}</span>
                     <a
                       href="https://wa.me/201018499764"
                       target="_blank"
@@ -184,9 +179,9 @@ export default function ContactPage() {
                     </a>
                   </li>
                   <li>
-                    <span className="block text-xs text-[var(--text-muted)]">Address</span>
+                    <span className="block text-xs text-[var(--text-muted)]">{t.info.address}</span>
                     <span className="mt-1 block leading-relaxed text-[var(--text-secondary)]">
-                      Unit 614, 6th Floor, 16B Wali Al Ahd Street, Hadayek El Qobba, Cairo, Egypt
+                      {t.info.addressText}
                     </span>
                   </li>
                 </ul>
@@ -194,21 +189,19 @@ export default function ContactPage() {
 
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-7">
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-                  Response time
+                  {t.info.responseTime}
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  We aim to respond to all inquiries within 2–3 business days. For urgent matters,
-                  say so in your message — or message us on WhatsApp.
+                  {t.info.responseText}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-7">
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-                  Company
+                  {t.info.company}
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  MENARUSH TECHNOLOGY — Egyptian LLC, ITIDA-registered. D-U-N-S 849222608.
-                  Contract-based B2B delivery.
+                  {t.info.companyText}
                 </p>
               </div>
             </div>

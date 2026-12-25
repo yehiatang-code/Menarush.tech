@@ -4,60 +4,82 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Logo from './Logo'
+import { LANGS, Lang, dict, langLabel } from '@/lib/i18n'
 
-const navItems = [
-  { href: '/solutions', label: 'Services' },
-  { href: '/ai', label: 'AI Services' },
-  { href: '/industries', label: 'Industries' },
-  { href: '/capabilities', label: 'Capabilities' },
-  { href: '/compliance', label: 'Compliance' },
-  { href: '/about', label: 'About' },
-]
-
-export default function Navigation() {
+export default function Navigation({ lang }: { lang: Lang }) {
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
+  const t = dict[lang]
+
+  const items = [
+    { path: '/solutions', label: t.nav.services },
+    { path: '/ai', label: t.nav.ai },
+    { path: '/industries', label: t.nav.industries },
+    { path: '/capabilities', label: t.nav.capabilities },
+    { path: '/compliance', label: t.nav.compliance },
+    { path: '/about', label: t.nav.about },
+  ]
+
+  const rest = (pathname || '').replace(/^\/(en|zh|ar)(?=\/|$)/, '') || ''
+  const href = (p: string) => `/${lang}${p}`
+  const isActive = (p: string) => rest === p || rest.startsWith(p + '/')
+  const switchHref = (code: Lang) => `/${code}${rest || ''}`
 
   return (
     <nav className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#04060c]/70 backdrop-blur-xl">
       <div className="container-x">
-        <div className="flex h-[72px] items-center justify-between">
-          <Logo />
+        <div className="flex h-[72px] items-center justify-between gap-4">
+          <Logo href={`/${lang}`} />
 
-          <div className="hidden items-center gap-1 lg:flex">
-            {navItems.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(item.href + '/')
+          <div className="hidden items-center gap-1 xl:flex">
+            {items.map((item) => {
+              const active = isActive(item.path)
               return (
                 <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
-                    active
-                      ? 'text-white'
-                      : 'text-[var(--text-secondary)] hover:text-white'
+                  key={item.path}
+                  href={href(item.path)}
+                  className={`relative whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors ${
+                    active ? 'text-white' : 'text-[var(--text-secondary)] hover:text-white'
                   }`}
                 >
                   {item.label}
                   {active && (
-                    <span className="absolute inset-x-4 -bottom-[3px] h-[2px] rounded-full bg-gradient-to-r from-[#22D3EE] to-[#A78BFA]" />
+                    <span className="absolute inset-x-3 -bottom-[3px] h-[2px] rounded-full bg-gradient-to-r from-[#22D3EE] to-[#A78BFA]" />
                   )}
                 </Link>
               )
             })}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
+            <div className="hidden items-center gap-1 xl:flex">
+              {LANGS.map((code, i) => (
+                <span key={code} className="flex items-center">
+                  {i > 0 && <span className="px-1 text-[10px] text-white/20">·</span>}
+                  <Link
+                    href={switchHref(code)}
+                    aria-current={code === lang ? 'true' : undefined}
+                    className={`rounded px-1.5 py-1 font-mono text-[11px] transition-colors ${
+                      code === lang ? 'text-white' : 'text-[var(--text-muted)] hover:text-white'
+                    }`}
+                  >
+                    {langLabel[code]}
+                  </Link>
+                </span>
+              ))}
+            </div>
+
             <Link
-              href="/contact"
+              href={`/${lang}/contact`}
               className="hidden rounded-full bg-gradient-to-r from-[#9DB8FF] via-[#22D3EE] to-[#A78BFA] px-5 py-2.5 text-sm font-semibold text-[#04060c] transition-all hover:shadow-[0_0_36px_-10px_rgba(34,211,238,0.8)] sm:inline-flex"
             >
-              Let&apos;s talk
+              {t.nav.talk}
             </Link>
 
             <button
-              className="text-[var(--text-secondary)] transition-colors hover:text-white lg:hidden"
+              className="text-[var(--text-secondary)] transition-colors hover:text-white xl:hidden"
               onClick={() => setIsOpen(!isOpen)}
-              aria-label="Toggle menu"
+              aria-label={t.nav.menu}
             >
               <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
                 {isOpen ? (
@@ -71,14 +93,14 @@ export default function Navigation() {
         </div>
 
         {isOpen && (
-          <div className="border-t border-white/[0.06] py-4 lg:hidden">
-            {navItems.map((item) => (
+          <div className="border-t border-white/[0.06] py-4 xl:hidden">
+            {items.map((item) => (
               <Link
-                key={item.href}
-                href={item.href}
+                key={item.path}
+                href={href(item.path)}
                 onClick={() => setIsOpen(false)}
                 className={`block rounded-lg px-4 py-3 text-base ${
-                  pathname === item.href
+                  isActive(item.path)
                     ? 'bg-white/[0.05] text-white'
                     : 'text-[var(--text-secondary)] hover:bg-white/[0.04] hover:text-white'
                 }`}
@@ -86,12 +108,30 @@ export default function Navigation() {
                 {item.label}
               </Link>
             ))}
+
+            <div className="mt-3 flex items-center gap-3 px-4">
+              {LANGS.map((code) => (
+                <Link
+                  key={code}
+                  href={switchHref(code)}
+                  onClick={() => setIsOpen(false)}
+                  className={`rounded-md border px-3 py-1.5 font-mono text-xs ${
+                    code === lang
+                      ? 'border-white/25 text-white'
+                      : 'border-white/10 text-[var(--text-muted)]'
+                  }`}
+                >
+                  {langLabel[code]}
+                </Link>
+              ))}
+            </div>
+
             <Link
-              href="/contact"
+              href={`/${lang}/contact`}
               onClick={() => setIsOpen(false)}
-              className="mt-3 block rounded-full bg-gradient-to-r from-[#9DB8FF] via-[#22D3EE] to-[#A78BFA] px-5 py-3 text-center text-sm font-semibold text-[#04060c]"
+              className="mt-4 mx-4 block rounded-full bg-gradient-to-r from-[#9DB8FF] via-[#22D3EE] to-[#A78BFA] px-5 py-3 text-center text-sm font-semibold text-[#04060c]"
             >
-              Let&apos;s talk
+              {t.nav.talk}
             </Link>
           </div>
         )}

@@ -1,7 +1,10 @@
 import Link from 'next/link'
 import Logo from './Logo'
+import { Lang, dict } from '@/lib/i18n'
 
-export default function Footer() {
+export default function Footer({ lang }: { lang: Lang }) {
+  const t = dict[lang]
+  const f = t.footer
   const currentYear = new Date().getFullYear()
 
   return (
@@ -9,39 +12,38 @@ export default function Footer() {
       <div className="container-x py-16 md:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <Logo />
+            <Logo href={`/${lang}`} />
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-[var(--text-secondary)]">
-              An Egypt-registered technology company providing software engineering, digital
-              platforms, local operations and AI services for global businesses.
+              {f.desc}
             </p>
             <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
-              LLC · ITIDA-registered · D-U-N-S 849222608
+              {f.legal}
             </p>
           </div>
 
           <div className="md:col-span-2">
             <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-              Services
+              {f.colServices}
             </h4>
             <ul className="mt-5 space-y-3 text-sm text-[var(--text-secondary)]">
               <li>
-                <Link href="/solutions" className="transition-colors hover:text-white">
-                  Services
+                <Link href={`/${lang}/solutions`} className="transition-colors hover:text-white">
+                  {f.linkServices}
                 </Link>
               </li>
               <li>
-                <Link href="/ai" className="transition-colors hover:text-white">
-                  AI Services
+                <Link href={`/${lang}/ai`} className="transition-colors hover:text-white">
+                  {f.linkAi}
                 </Link>
               </li>
               <li>
-                <Link href="/industries" className="transition-colors hover:text-white">
-                  Industries
+                <Link href={`/${lang}/industries`} className="transition-colors hover:text-white">
+                  {f.linkIndustries}
                 </Link>
               </li>
               <li>
-                <Link href="/capabilities" className="transition-colors hover:text-white">
-                  Capabilities
+                <Link href={`/${lang}/capabilities`} className="transition-colors hover:text-white">
+                  {f.linkCapabilities}
                 </Link>
               </li>
             </ul>
@@ -49,32 +51,32 @@ export default function Footer() {
 
           <div className="md:col-span-2">
             <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-              Company
+              {f.colCompany}
             </h4>
             <ul className="mt-5 space-y-3 text-sm text-[var(--text-secondary)]">
               <li>
-                <Link href="/about" className="transition-colors hover:text-white">
-                  About
+                <Link href={`/${lang}/about`} className="transition-colors hover:text-white">
+                  {f.linkAbout}
                 </Link>
               </li>
               <li>
-                <Link href="/compliance" className="transition-colors hover:text-white">
-                  Compliance &amp; Trust
+                <Link href={`/${lang}/compliance`} className="transition-colors hover:text-white">
+                  {f.linkCompliance}
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="transition-colors hover:text-white">
-                  Contact
+                <Link href={`/${lang}/contact`} className="transition-colors hover:text-white">
+                  {f.linkContact}
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="transition-colors hover:text-white">
-                  Privacy Policy
+                <Link href={`/${lang}/privacy`} className="transition-colors hover:text-white">
+                  {f.linkPrivacy}
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="transition-colors hover:text-white">
-                  Terms of Service
+                <Link href={`/${lang}/terms`} className="transition-colors hover:text-white">
+                  {f.linkTerms}
                 </Link>
               </li>
             </ul>
@@ -82,17 +84,17 @@ export default function Footer() {
 
           <div className="md:col-span-4">
             <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-              Contact
+              {f.colContact}
             </h4>
             <ul className="mt-5 space-y-3 text-sm text-[var(--text-secondary)]">
               <li className="leading-relaxed">
-                Unit 614, 6th Floor, 16B Wali Al Ahd Street,
+                {f.address1}
                 <br />
-                Hadayek El Qobba, Cairo, Egypt
+                {f.address2}
               </li>
               <li>
-                <a href="mailto:support@menarushtechnology.com" className="transition-colors hover:text-white">
-                  support@menarushtechnology.com
+                <a href={`mailto:${f.email}`} className="transition-colors hover:text-white">
+                  {f.email}
                 </a>
               </li>
               <li>
@@ -102,7 +104,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-white"
                 >
-                  WhatsApp · +20 101 849 9764
+                  {f.whatsapp}
                 </a>
               </li>
             </ul>
@@ -112,8 +114,8 @@ export default function Footer() {
         <div className="divider my-12" />
 
         <div className="flex flex-col items-center justify-between gap-4 text-xs text-[var(--text-muted)] md:flex-row">
-          <p>© {currentYear} MENARUSH TECHNOLOGY. All rights reserved.</p>
-          <p>Registered and operated in Egypt.</p>
+          <p>© {currentYear} MENARUSH TECHNOLOGY. {f.rights}</p>
+          <p>{f.operated}</p>
         </div>
       </div>
     </footer>
