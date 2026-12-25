@@ -1,10 +1,10 @@
 import PageHero from '@/components/PageHero'
-import { dict, isLang, Lang } from '@/lib/i18n'
+import { dict, isLang, Lang, pageMeta } from '@/lib/i18n'
 import type { Metadata } from 'next'
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
   const lang = (isLang(params.lang) ? params.lang : 'en') as Lang
-  return dict[lang].meta.pages.privacy
+  return pageMeta(lang, dict[lang].meta.pages.privacy, '/privacy')
 }
 
 export default function PrivacyPage({ params }: { params: { lang: string } }) {

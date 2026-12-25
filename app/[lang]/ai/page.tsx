@@ -2,12 +2,12 @@ import Link from 'next/link'
 import PageHero from '@/components/PageHero'
 import CtaBand from '@/components/CtaBand'
 import Icon from '@/components/Icon'
-import { dict, isLang, Lang } from '@/lib/i18n'
+import { dict, isLang, Lang, pageMeta } from '@/lib/i18n'
 import type { Metadata } from 'next'
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
   const lang = (isLang(params.lang) ? params.lang : 'en') as Lang
-  return dict[lang].meta.pages.ai
+  return pageMeta(lang, dict[lang].meta.pages.ai, '/ai')
 }
 
 export default function AiServicesPage({ params }: { params: { lang: string } }) {
