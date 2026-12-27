@@ -285,38 +285,38 @@ const en = {
   },
   solutions: {
     hero: {
-      eyebrow: 'Technology Services',
-      title: 'Professional technology services for scalable digital systems.',
-      lead: 'From architecture to long-term operation — engineering, data, BPO and AI, delivered under one contract.',
+      eyebrow: 'Market entry & BPO services',
+      title: 'Local operations & BPO for MENA — with an engineering team behind it.',
+      lead: 'Company setup, local teams, Arabic localization, live streaming, voice rooms, MCN, game BPO, app operations — one partner from first call to daily operations.',
     },
     groups: [
       {
         n: '01',
+        icon: 'headset',
+        title: 'Local Operations & BPO for Global Digital Platforms',
+        lead: 'Local operations and BPO for international platforms in MENA — live streaming, voice rooms, MCN, game BPO, app operations and community moderation. We are a service provider — not a platform owner.',
+        items: ['Live streaming & voice rooms — hosts, rooms, agencies, events', 'MCN & creator management — signing, coaching, content planning, payouts', 'Game BPO — Arabic GMs, player support, in-game events and live-ops', 'App operations — store operations, local content and campaigns, user growth', 'Community & content moderation — Arabic moderation team, tiered policies', 'Local team 0→1 — recruiting, training, KPI and day-to-day management'],
+      },
+      {
+        n: '02',
         icon: 'code',
         title: 'Software & SaaS Development',
         lead: 'We design and develop modern software systems tailored for scalability, security, and maintainability — across the full product lifecycle.',
         items: ['Web and cloud-based applications', 'SaaS platforms and subscription systems', 'Backend systems and service architectures', 'System maintenance and continuous improvement'],
       },
       {
-        n: '02',
+        n: '03',
         icon: 'layers',
         title: 'Digital Platforms & Online Systems',
         lead: 'We support the development and operation of digital platforms serving large user bases across regions.',
         items: ['Platform architecture and engineering', 'API development and system integration', 'Cloud infrastructure and deployment', 'Operational tooling and dashboards'],
       },
       {
-        n: '03',
+        n: '04',
         icon: 'chart',
         title: 'Data, Analytics & Intelligence',
         lead: 'We help organizations transform data into actionable insights through structured systems and reporting.',
         items: ['Data processing and management', 'Reporting and analytics systems', 'Business intelligence solutions', 'Data-driven operational support'],
-      },
-      {
-        n: '04',
-        icon: 'headset',
-        title: 'Local Operations & BPO for Global Digital Platforms',
-        lead: 'Local operations and BPO for international platforms in MENA — live streaming, voice rooms, MCN, game BPO, app operations and community moderation. We are a service provider — not a platform owner.',
-        items: ['Live streaming & voice rooms — hosts, rooms, agencies, events', 'MCN & creator management — signing, coaching, content planning, payouts', 'Game BPO — Arabic GMs, player support, in-game events and live-ops', 'App operations — store operations, local content and campaigns, user growth', 'Community & content moderation — Arabic moderation team, tiered policies', 'Local team 0→1 — recruiting, training, KPI and day-to-day management'],
       },
       {
         n: '05',
@@ -364,7 +364,7 @@ const en = {
     hero: {
       eyebrow: 'Capabilities',
       title: 'Engineering expertise, operational excellence.',
-      lead: 'Our core capabilities combine engineering expertise with operational excellence to deliver reliable digital infrastructure.',
+      lead: 'Our engineering and operations capabilities support every market-entry engagement — from internal tools to the systems behind local operations.',
     },
     cards: [
       {
