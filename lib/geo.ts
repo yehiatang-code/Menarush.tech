@@ -149,7 +149,7 @@ export function organizationJsonLd(lang: string): Record<string, unknown> {
         url: SITE,
         logo: `${SITE}/icon.svg`,
         description:
-          'Egypt-registered, ITIDA-registered company in Cairo providing AI-powered MENA market entry services: Egypt company setup, local teams, Arabic localization, local operations and BPO, and Arabic AI customer support.',
+          'Egypt-registered, ITIDA-registered company in Cairo providing AI-native MENA market entry: Egypt company setup, local teams 0→1, Arabic localization, local operations and BPO, and Arabic AI customer support.',
         foundingDate: '2023',
         email: 'support@menarushtechnology.com',
         telephone: '+201018499764',

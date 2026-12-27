@@ -2,6 +2,7 @@ import PageHero from '@/components/PageHero'
 import CtaBand from '@/components/CtaBand'
 import Icon from '@/components/Icon'
 import { dict, isLang, Lang, pageMeta } from '@/lib/i18n'
+import { SITE } from '@/lib/geo'
 import type { Metadata } from 'next'
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
@@ -13,9 +14,38 @@ export default function CapabilitiesPage({ params }: { params: { lang: string } 
   const lang = (isLang(params.lang) ? params.lang : 'en') as Lang
   const t = dict[lang]
   const p = t.capabilities
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${SITE}/${lang}/capabilities#service`,
+        name: p.hero.title,
+        description: p.hero.lead,
+        provider: { '@id': `${SITE}/#organization` },
+        areaServed: 'Middle East and North Africa',
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: p.hero.title,
+          itemListElement: p.cards.map((c: any) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: c.title, description: c.lead + ' — ' + c.items.join(' · ') },
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'MENARUSH TECHNOLOGY', item: `${SITE}/${lang}` },
+          { '@type': 'ListItem', position: 2, name: p.hero.eyebrow, item: `${SITE}/${lang}/capabilities` },
+        ],
+      },
+    ],
+  }
 
   return (
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead} image="/images/caps.webp" />
 
       <section className="container-x section-y">
