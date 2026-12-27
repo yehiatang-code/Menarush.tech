@@ -1,8 +1,8 @@
 const zh = {
   meta: {
-    title: 'MENARUSH TECHNOLOGY — 面向全球平台的数字基础设施',
+    title: 'MENARUSH TECHNOLOGY — AI 赋能的中东北非出海服务',
     description:
-      'MENARUSH TECHNOLOGY 是一家在埃及注册、ITIDA 注册的技术公司：软件与 SaaS 工程、平台运营、数据、BPO 与 AI 服务 — 在开罗完成合规的本地执行，覆盖整个 MENA（中东北非）区域。',
+      'MENARUSH TECHNOLOGY 是一家在埃及注册、ITIDA 认证的公司，总部开罗：帮中国及海外企业进入中东北非——公司落地、本地团队、阿语本地化、本地运营与 BPO，从第一天就用 AI 跑起来。',
     pages: {
       ai: {
         title: 'AI 服务',
@@ -69,11 +69,11 @@ const zh = {
   },
   home: {
     badge: '埃及注册有限责任公司 · ITIDA 注册',
-    heroA: '面向全球平台的',
-    heroB: '',
-    heroC: '数字基础设施',
-    lead: '我们设计、构建并运营可扩展的数字系统——在开罗完成合规的本地执行，覆盖整个 MENA（中东北非）区域。',
-    cta1: '技术服务',
+    heroA: 'AI 赋能',
+    heroB: '中东北非',
+    heroC: '出海一站式服务',
+    lead: '帮中国和海外公司把生意做进中东：公司落地、本地团队、阿语本地化与本地运营——从第一天就用 AI 跑起来，不走传统老路。',
+    cta1: '出海服务',
     cta2: 'AI 服务',
     heroPanel: {
       eyebrow: 'AI 交付 · 实时',
@@ -114,15 +114,45 @@ const zh = {
       ],
     },
     services: {
-      eyebrow: '我们做什么',
-      h2: '工程、运营与 AI，一个合作伙伴。',
+      eyebrow: '出海服务',
+      h2: '从公司落地到本地运营——AI 干活，不是传统老路。',
       cards: [
-        { icon: 'code', title: '软件与 SaaS 开发', desc: '为可扩展性、安全性与可维护性打造的现代软件系统——从架构到部署。', href: '/solutions' },
-        { icon: 'layers', title: '数字平台工程', desc: '开发并运营服务跨地区大规模用户的数字平台。', href: '/solutions' },
-        { icon: 'chart', title: '数据、分析与智能', desc: '结构化数据系统、报表与商业智能，让数据变成决策。', href: '/solutions' },
-        { icon: 'headset', title: '本地运营与 BPO', desc: '为国际数字平台提供合规、技术驱动的本地运营与 BPO 服务。', href: '/solutions' },
-        { icon: 'sparkles', title: 'AI 内容与本地化', desc: 'AI 辅助的内容生产与阿拉伯语本地化，以生产级速度交付。', href: '/ai' },
-        { icon: 'compass', title: '技术咨询', desc: '面向技术基础设施与运营的战略咨询与落地实施。', href: '/solutions' },
+        {
+          icon: 'shield',
+          title: '公司落地与资质',
+          desc: '埃及 LLC 注册、ITIDA 认证、D-U-N-S 与税务——在埃及合法经营、招人、开票的基础。',
+          href: '/solutions',
+        },
+        {
+          icon: 'headset',
+          title: '本地团队 0→1',
+          desc: '我们帮你招、培训、带人：阿语 GM、玩家支持、社区运营。',
+          href: '/solutions',
+        },
+        {
+          icon: 'globe',
+          title: '本地运营与 BPO',
+          desc: '直播与语音房、MCN 主播经纪、游戏 BPO、App 运营、社区与内容审核。',
+          href: '/solutions',
+        },
+        {
+          icon: 'sparkles',
+          title: '阿语本地化',
+          desc: '视频字幕、阿语配音、母语审校——48 小时交付，$95/条起。',
+          href: '/ai',
+        },
+        {
+          icon: 'bot',
+          title: '阿语 AI 客服',
+          desc: '真人 + AI，答得像本地人——WhatsApp、官网、Instagram 私信。',
+          href: '/ai',
+        },
+        {
+          icon: 'code',
+          title: '软件与平台工程',
+          desc: '配套能力：内部工具、后端与数据系统，项目需要时再做。',
+          href: '/solutions',
+        },
       ],
     },
     steps: {
@@ -249,8 +279,8 @@ const zh = {
         n: '04',
         icon: 'headset',
         title: '面向全球数字平台的本地运营与 BPO',
-        lead: '为进入新兴市场的国际数字平台提供合规、技术驱动的本地运营与 BPO 服务。我们是专业服务商——不是平台方，也不是内容方。',
-        items: ['平台运营支持', '用户支持与服务运营', '本地化与区域适配', '内容运营支持（非编辑类）', '数据辅助的运营工作流'],
+        lead: '为进入中东北非的国际平台做本地运营与 BPO——直播、语音房、MCN、游戏 BPO、App 运营、社区审核。我们是服务商，不是平台方，也不是内容方。',
+        items: ['直播与语音房 —— 主播、房间、公会、活动', 'MCN 与主播经纪 —— 签约、培训、内容规划、结算', '游戏 BPO —— 阿语 GM、玩家支持、游戏内活动与 live-ops', 'App 运营 —— 应用商店运营、本地内容与活动、用户增长', '社区与内容审核 —— 阿语审核团队、分级处置', '本地团队 0→1 —— 招聘、培训、KPI 与日常管理'],
       },
       {
         n: '05',

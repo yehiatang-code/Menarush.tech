@@ -1,8 +1,8 @@
 const en = {
   meta: {
-    title: 'MENARUSH TECHNOLOGY — Digital infrastructure for global platforms',
+    title: 'MENARUSH TECHNOLOGY — AI-powered MENA market entry',
     description:
-      'MENARUSH TECHNOLOGY is an Egypt-registered, ITIDA-registered technology company: software & SaaS engineering, platform operations, data, BPO and AI services — compliant local execution from Cairo, covering the MENA region.',
+      'MENARUSH TECHNOLOGY is an Egypt-registered, ITIDA-registered company in Cairo helping Chinese and global companies enter MENA — company setup, local teams, Arabic localization, local operations and BPO, run with AI from day one.',
     pages: {
       ai: {
         title: 'AI Services',
@@ -78,11 +78,11 @@ const en = {
   },
   home: {
     badge: 'Egypt-registered LLC · ITIDA-registered',
-    heroA: 'Digital infrastructure',
-    heroB: 'for',
-    heroC: 'global platforms',
-    lead: 'We design, build and operate scalable digital systems — with compliant local execution from Cairo, covering the MENA region.',
-    cta1: 'Technology services',
+    heroA: 'AI-powered',
+    heroB: 'MENA',
+    heroC: 'market entry',
+    lead: 'We help Chinese and global companies land in the Middle East — Egypt company setup, local teams, Arabic localization and local operations, run with AI from day one.',
+    cta1: 'Market entry services',
     cta2: 'AI services',
     heroPanel: {
       eyebrow: 'AI delivery · live',
@@ -123,43 +123,43 @@ const en = {
       ],
     },
     services: {
-      eyebrow: 'What we do',
-      h2: 'One partner for engineering, operations and AI.',
+      eyebrow: 'Market entry services',
+      h2: 'From company setup to local operations — AI does the heavy lifting.',
       cards: [
         {
-          icon: 'code',
-          title: 'Software & SaaS Development',
-          desc: 'Modern software systems tailored for scalability, security, and maintainability — from architecture to deployment.',
-          href: '/solutions',
-        },
-        {
-          icon: 'layers',
-          title: 'Digital Platform Engineering',
-          desc: 'Development and operation of digital platforms serving large user bases across regions.',
-          href: '/solutions',
-        },
-        {
-          icon: 'chart',
-          title: 'Data, Analytics & Intelligence',
-          desc: 'Structured data systems, reporting and business intelligence that turn data into decisions.',
+          icon: 'shield',
+          title: 'Egypt company setup',
+          desc: 'LLC registration, ITIDA certification, D-U-N-S and tax — the legal base to sell, hire and invoice in Egypt.',
           href: '/solutions',
         },
         {
           icon: 'headset',
-          title: 'Local Operations & BPO',
-          desc: 'Compliant, technology-driven local operations and BPO for international digital platforms.',
+          title: 'Local team 0→1',
+          desc: 'We recruit, train and manage your Cairo team — Arabic GMs, player support, community moderators.',
+          href: '/solutions',
+        },
+        {
+          icon: 'globe',
+          title: 'Local operations & BPO',
+          desc: 'Live streaming & voice rooms, MCN & creator management, game BPO, app operations, community moderation.',
           href: '/solutions',
         },
         {
           icon: 'sparkles',
-          title: 'AI Content & Localization',
-          desc: 'AI-assisted content production and Arabic localization, delivered at production speed.',
+          title: 'Arabic localization',
+          desc: 'Video subtitles, Arabic voiceover, native review — 48-hour turnaround from $95 per video.',
           href: '/ai',
         },
         {
-          icon: 'compass',
-          title: 'Technology Consulting',
-          desc: 'Strategic consulting and implementation for technology infrastructure and operations.',
+          icon: 'bot',
+          title: 'Arabic AI customer support',
+          desc: 'Human + AI support that answers like a local — on WhatsApp, your website and Instagram DM.',
+          href: '/ai',
+        },
+        {
+          icon: 'code',
+          title: 'Software & platform engineering',
+          desc: 'Supporting capability: internal tools, backends and data systems when a project needs them.',
           href: '/solutions',
         },
       ],
@@ -315,8 +315,8 @@ const en = {
         n: '04',
         icon: 'headset',
         title: 'Local Operations & BPO for Global Digital Platforms',
-        lead: 'Compliant, technology-driven local operations and BPO services for international digital platforms expanding into emerging markets. We operate as a professional service provider — not a platform owner and not a content provider.',
-        items: ['Platform operations support', 'User support & service operations', 'Localization & regional adaptation', 'Content operations support (non-editorial)', 'Data-assisted operational workflows'],
+        lead: 'Local operations and BPO for international platforms in MENA — live streaming, voice rooms, MCN, game BPO, app operations and community moderation. We are a service provider — not a platform owner.',
+        items: ['Live streaming & voice rooms — hosts, rooms, agencies, events', 'MCN & creator management — signing, coaching, content planning, payouts', 'Game BPO — Arabic GMs, player support, in-game events and live-ops', 'App operations — store operations, local content and campaigns, user growth', 'Community & content moderation — Arabic moderation team, tiered policies', 'Local team 0→1 — recruiting, training, KPI and day-to-day management'],
       },
       {
         n: '05',
