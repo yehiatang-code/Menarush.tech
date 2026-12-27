@@ -55,7 +55,7 @@ const en = {
   },
   footer: {
     desc: 'An Egypt-registered, ITIDA-registered company in Cairo: AI-powered MENA market entry — company setup, local teams, Arabic localization and local operations.',
-    legal: 'LLC · ITIDA-registered · D-U-N-S 849222608',
+    legal: 'Egyptian LLC · CR 218012 · Tax ID 756903386 · ITIDA #11221 · D-U-N-S 849222608',
     colServices: 'Services',
     colCompany: 'Company',
     colContact: 'Contact',

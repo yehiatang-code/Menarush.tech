@@ -7,6 +7,7 @@ import Footer from '@/components/Footer'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { LANGS, dict, isLang } from '@/lib/i18n'
+import { organizationJsonLd } from '@/lib/geo'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
@@ -80,26 +81,7 @@ export default function LangLayout({
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Organization',
-              name: 'MENARUSH TECHNOLOGY',
-              url: 'https://www.menarushtechnology.com',
-              logo: 'https://www.menarushtechnology.com/icon.svg',
-              email: 'support@menarushtechnology.com',
-              telephone: '+20 101 849 9764',
-              taxID: '756903386',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: '16B Wali Al Ahd Street, Unit 614, 6th Floor',
-                addressLocality: 'Cairo',
-                addressRegion: 'Cairo Governorate',
-                addressCountry: 'EG',
-              },
-              sameAs: ['https://www.linkedin.com/company/menarush-technology/'],
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(lang)) }}
         />
         <Navigation lang={lang} />
         <main>{children}</main>

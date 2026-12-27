@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import CtaBand from '@/components/CtaBand'
 import { dict, isLang, Lang } from '@/lib/i18n'
+import { FAQ, FAQ_UI } from '@/lib/geo'
 
 export default function Home({ params }: { params: { lang: string } }) {
   const lang = (isLang(params.lang) ? params.lang : 'en') as Lang
@@ -213,6 +214,24 @@ export default function Home({ params }: { params: { lang: string } }) {
                   <h3 className="font-display text-lg text-white">{it.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{it.desc}</p>
                 </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ (GEO) */}
+      <section className="border-t border-white/[0.06] bg-[#070b16]" aria-label="FAQ">
+        <div className="container-x section-y">
+          <div className="max-w-2xl">
+            <p className="eyebrow">{FAQ_UI[lang].eyebrow}</p>
+            <h2 className="h2 mt-4">{FAQ_UI[lang].h2}</h2>
+          </div>
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {FAQ[lang].map((f) => (
+              <div key={f.q} className="glass rounded-2xl p-6">
+                <h3 className="font-display text-base text-white">{f.q}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{f.a}</p>
               </div>
             ))}
           </div>

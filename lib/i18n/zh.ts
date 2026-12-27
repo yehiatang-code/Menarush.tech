@@ -46,7 +46,7 @@ const zh = {
   },
   footer: {
     desc: '一家在埃及注册、ITIDA 认证的公司：AI 赋能的中东北非出海服务——公司落地、本地团队、阿语本地化与本地运营。',
-    legal: '有限责任公司 · ITIDA 注册 · D-U-N-S 849222608',
+    legal: '埃及有限责任公司 · CR 218012 · 税号 756903386 · ITIDA #11221 · D-U-N-S 849222608',
     colServices: '服务',
     colCompany: '公司',
     colContact: '联系',
