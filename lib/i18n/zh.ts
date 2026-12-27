@@ -9,8 +9,8 @@ const zh = {
         description: 'MENARUSH TECHNOLOGY 的产品化 AI 服务：阿拉伯语视频本地化、阿语 AI 客服，以及 AI 自动化与内容流水线。',
       },
       solutions: {
-        title: '技术服务',
-        description: '软件与 SaaS 开发、数字平台工程、数据与智能、本地运营与 BPO、AI 服务 — MENARUSH TECHNOLOGY，开罗。',
+        title: '出海服务',
+        description: '出海服务：公司落地、本地团队、阿语本地化、本地运营与 BPO（直播与语音房、MCN、游戏 BPO、App 运营、社区审核）— MENARUSH TECHNOLOGY，开罗。',
       },
       industries: {
         title: '行业',
@@ -35,7 +35,7 @@ const zh = {
   },
   nav: {
     home: '首页',
-    services: '技术服务',
+    services: '出海服务',
     ai: 'AI 服务',
     industries: '行业',
     capabilities: '能力',
@@ -186,7 +186,7 @@ const zh = {
       ],
     },
     cta: {
-      title: '有平台要建——或者有工作流要自动化？',
+      title: '有产品要带进中东——或者有工作流要自动化？',
       text: '告诉我们你的需求，2–3 个工作日内回复。',
       primary: '开始对话',
       secondary: '探索 AI 服务',

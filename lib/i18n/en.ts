@@ -10,9 +10,9 @@ const en = {
           'Productised AI services from MENARUSH TECHNOLOGY: Arabic video localization, Arabic AI customer support, and AI automation & content pipelines.',
       },
       solutions: {
-        title: 'Technology Services',
+        title: 'Market entry & BPO',
         description:
-          'Software & SaaS development, digital platform engineering, data & intelligence, local operations & BPO, and AI services from MENARUSH TECHNOLOGY in Cairo.',
+          'Market entry services from MENARUSH TECHNOLOGY in Cairo: Egypt company setup, local teams, Arabic localization, local operations & BPO (live streaming, voice rooms, MCN, game BPO, app operations) and AI services.',
       },
       industries: {
         title: 'Industries',
@@ -44,7 +44,7 @@ const en = {
   },
   nav: {
     home: 'Home',
-    services: 'Solutions',
+    services: 'Market entry',
     ai: 'AI Services',
     industries: 'Industries',
     capabilities: 'Capabilities',
@@ -207,7 +207,7 @@ const en = {
       ],
     },
     cta: {
-      title: 'Have a platform to build — or a workflow to automate?',
+      title: 'Have a product to take into MENA — or a workflow to automate?',
       text: 'Tell us what you need. We reply within 2–3 business days.',
       primary: 'Start a conversation',
       secondary: 'Explore AI services',
