@@ -81,7 +81,7 @@ const en = {
     heroA: 'AI-powered',
     heroB: 'MENA',
     heroC: 'market entry',
-    lead: 'We help Chinese and global companies land in the Middle East — Egypt company setup, local teams, Arabic localization and local operations, run with AI from day one.',
+    lead: 'AI-native MENA expansion: Egypt entity setup, local teams from 0→1, Arabic localization and local operations — turning every new market into a repeatable growth play.',
     cta1: 'Market entry services',
     cta2: 'AI services',
     heroPanel: {
@@ -124,7 +124,7 @@ const en = {
     },
     services: {
       eyebrow: 'Market entry services',
-      h2: 'From company setup to local operations — AI does the heavy lifting.',
+      h2: 'From entity setup to daily operations — AI is built into every step.',
       cards: [
         {
           icon: 'shield',
