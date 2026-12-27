@@ -26,7 +26,7 @@ const zh = {
       },
       about: {
         title: '关于我们',
-        description: 'MENARUSH TECHNOLOGY 是一家在埃及注册、ITIDA 注册的技术公司，为现代企业构建并运营数字系统。',
+        description: 'MENARUSH TECHNOLOGY 是一家在埃及注册、ITIDA 认证的公司：AI 赋能的中东北非出海服务——公司落地、本地团队、阿语本地化、本地运营与 BPO。',
       },
       contact: { title: '联系我们', description: '联系开罗的 MENARUSH TECHNOLOGY — 邮件、WhatsApp 或在线表单。' },
       privacy: { title: '隐私政策', description: 'MENARUSH TECHNOLOGY 如何处理您通过本网站分享的信息。' },
@@ -392,8 +392,8 @@ const zh = {
   about: {
     hero: {
       eyebrow: '关于我们',
-      title: '为现代企业构建并运营数字系统。',
-      lead: 'MENARUSH TECHNOLOGY 是一家专注于为现代企业构建并运营数字系统的技术公司。我们的团队将工程专业与运营经验结合，帮助客户跨市场可靠扩张。',
+      title: '帮你的生意在中东落地，并把它跑起来。',
+      lead: 'MENARUSH TECHNOLOGY 是一家在埃及注册、ITIDA 认证的公司，总部开罗。我们帮中国和海外企业进入中东北非：公司落地、本地团队、阿语本地化、本地运营与 BPO——从第一天就用 AI 跑起来。',
     },
     beliefsEyebrow: '我们相信',
     beliefsTitle: '我们不让步的原则。',
@@ -415,7 +415,7 @@ const zh = {
   contact: {
     eyebrow: '联系我们',
     title: '聊聊吧。',
-    lead: '要建平台，还是想把某个工作流自动化？告诉我们你的需求——我们会在 2–3 个工作日内回复。',
+    lead: '想把产品带进中东，或者想把某个工作流自动化？告诉我们你的需求——我们会在 2–3 个工作日内回复。',
     form: {
       name: '姓名 *',
       namePh: '您的姓名',

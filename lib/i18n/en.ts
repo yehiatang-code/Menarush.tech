@@ -32,7 +32,7 @@ const en = {
       about: {
         title: 'About',
         description:
-          'MENARUSH TECHNOLOGY is an Egypt-registered, ITIDA-registered technology company building and operating digital systems for modern businesses.',
+          'MENARUSH TECHNOLOGY is an Egypt-registered, ITIDA-registered company in Cairo: AI-powered MENA market entry — company setup, local teams, Arabic localization and local operations.',
       },
       contact: {
         title: 'Contact',
@@ -428,8 +428,8 @@ const en = {
   about: {
     hero: {
       eyebrow: 'About',
-      title: 'Building and operating digital systems for modern businesses.',
-      lead: 'MENARUSH TECHNOLOGY is a technology company focused on building and operating digital systems for modern businesses. Our team combines engineering expertise with operational experience to help clients scale reliably across markets.',
+      title: 'We help your business land in MENA — and run it there.',
+      lead: 'MENARUSH TECHNOLOGY is an Egypt-registered, ITIDA-registered company in Cairo. We take Chinese and global companies into the Middle East: company setup, local teams, Arabic localization, local operations and BPO — run with AI from day one.',
     },
     beliefsEyebrow: 'We believe in',
     beliefsTitle: 'Principles we don’t compromise on.',
@@ -451,7 +451,7 @@ const en = {
   contact: {
     eyebrow: 'Contact',
     title: "Let's talk.",
-    lead: 'Building a platform, or want a workflow automated? Tell us what you need — we reply within 2–3 business days.',
+    lead: 'Taking a product into MENA, or want a workflow automated? Tell us what you need — we reply within 2–3 business days.',
     form: {
       name: 'Full name *',
       namePh: 'Your name',
