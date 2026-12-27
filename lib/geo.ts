@@ -137,7 +137,6 @@ const SERVICE_NAMES: Record<string, string[]> = {
 }
 
 export function organizationJsonLd(lang: string): Record<string, unknown> {
-  const faq = FAQ[lang] ?? FAQ.en
   const names = SERVICE_NAMES[lang] ?? SERVICE_NAMES.en
   return {
     '@context': 'https://schema.org',
@@ -190,16 +189,22 @@ export function organizationJsonLd(lang: string): Record<string, unknown> {
         inLanguage: lang,
         publisher: { '@id': `${SITE}/#organization` },
       },
-      {
-        '@type': 'FAQPage',
-        '@id': `${SITE}/${lang}#faq`,
-        inLanguage: lang,
-        mainEntity: faq.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      },
     ],
+  }
+}
+
+// FAQPage must only be emitted on the page where the FAQ is visible (home).
+export function faqJsonLd(lang: string): Record<string, unknown> {
+  const faq = FAQ[lang] ?? FAQ.en
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${SITE}/${lang}#faq`,
+    inLanguage: lang,
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
   }
 }

@@ -38,6 +38,7 @@ export async function generateMetadata({
         en: 'https://www.menarushtechnology.com/en',
         ar: 'https://www.menarushtechnology.com/ar',
         zh: 'https://www.menarushtechnology.com/zh',
+        'x-default': 'https://www.menarushtechnology.com/en',
       },
     },
     openGraph: {

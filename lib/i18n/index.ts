@@ -27,16 +27,34 @@ const SITE = 'https://www.menarushtechnology.com'
 
 /** Per-page metadata with correct canonical + hreflang for that page. */
 export function pageMeta(lang: Lang, meta: { title: string; description: string }, path: string) {
+  const url = `${SITE}/${lang}${path}`
+  const full = `${meta.title} · MENARUSH TECHNOLOGY`
   return {
     title: meta.title,
     description: meta.description,
     alternates: {
-      canonical: `${SITE}/${lang}${path}`,
+      canonical: url,
       languages: {
         en: `${SITE}/en${path}`,
         ar: `${SITE}/ar${path}`,
         zh: `${SITE}/zh${path}`,
+        'x-default': `${SITE}/en${path}`,
       },
+    },
+    openGraph: {
+      title: full,
+      description: meta.description,
+      url,
+      siteName: 'MENARUSH TECHNOLOGY',
+      images: [{ url: '/images/hero.webp', width: 1344, height: 756 }],
+      type: 'website',
+      locale: lang === 'zh' ? 'zh_CN' : lang === 'ar' ? 'ar_EG' : 'en_US',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: full,
+      description: meta.description,
+      images: ['/images/hero.webp'],
     },
   }
 }

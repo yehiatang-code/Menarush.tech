@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Icon from '@/components/Icon'
 import CtaBand from '@/components/CtaBand'
 import { dict, isLang, Lang } from '@/lib/i18n'
-import { FAQ, FAQ_UI } from '@/lib/geo'
+import { FAQ, FAQ_UI, faqJsonLd } from '@/lib/geo'
 
 export default function Home({ params }: { params: { lang: string } }) {
   const lang = (isLang(params.lang) ? params.lang : 'en') as Lang
@@ -12,6 +12,10 @@ export default function Home({ params }: { params: { lang: string } }) {
 
   return (
     <div className="overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(lang)) }}
+      />
       {/* Hero */}
       <section className="relative">
         <div className="absolute inset-0">
